@@ -44,11 +44,10 @@ _prep_ib_mod = _load_module_from_path("_uas_preprocess_indobert", INDOBERT_DIR /
 bersihkan_p1 = _prep_ib_mod.bersihkan_p1
 
 # ---------------------------------------------------------------------------
-# Konfigurasi Halaman & Sistem Desain Editorial-Modern (100% Flat)
-# Palet: Ivory Mist (#F7F2E0), Night Bordeaux (#5B0015), Cool Horizon (#80AEE8)
+# Konfigurasi Halaman & Sistem Desain Analytics Admin Dashboard
 # ---------------------------------------------------------------------------
 st.set_page_config(
-    page_title="Analisis Sentimen MBG — ML Klasik vs IndoBERT",
+    page_title="MBG Sentiment Dashboard — ML Klasik vs IndoBERT",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -56,22 +55,19 @@ st.set_page_config(
 LABELS = ["Negatif", "Netral", "Positif"]
 LABEL_STYLES = {
     "Positif": {
-        "pill_bg": "#80AEE8",
-        "pill_border": "1.5px solid #5B0015",
-        "pill_text": "#5B0015",
-        "bar": "#80AEE8",
+        "badge_bg": "#22C55E",
+        "badge_text": "#FFFFFF",
+        "bar": "#22C55E",
     },
     "Netral": {
-        "pill_bg": "#F7F2E0",
-        "pill_border": "1.5px solid #5B0015",
-        "pill_text": "#5B0015",
-        "bar": "#5C474B",
+        "badge_bg": "#38BDF8",
+        "badge_text": "#FFFFFF",
+        "bar": "#38BDF8",
     },
     "Negatif": {
-        "pill_bg": "#5B0015",
-        "pill_border": "1.5px solid #5B0015",
-        "pill_text": "#F7F2E0",
-        "bar": "#5B0015",
+        "badge_bg": "#EC4899",
+        "badge_text": "#FFFFFF",
+        "bar": "#EC4899",
     },
 }
 
@@ -85,29 +81,29 @@ CONTOH_KOMENTAR = {
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
 
     html, body, [class*="css"] {
-        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
-        color: #2A0D13;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        color: #1E293B;
     }
 
-    h1, h2, h3, .font-display {
-        font-family: 'Space Grotesk', sans-serif !important;
-        letter-spacing: -0.02em;
+    h1, h2, h3, .font-heading {
+        font-family: 'Poppins', 'Inter', sans-serif !important;
+        color: #1E293B;
     }
 
-    /* Kanvas Utama Ivory Mist (#F7F2E0) */
+    /* Kanvas Utama (#F5F6FA) */
     .stApp {
-        background-color: #F7F2E0 !important;
+        background-color: #F5F6FA !important;
     }
     .block-container {
-        padding-top: 2rem !important;
-        padding-bottom: 3.25rem !important;
-        max-width: 1280px !important;
+        padding-top: 1.75rem !important;
+        padding-bottom: 3rem !important;
+        max-width: 1320px !important;
     }
     header[data-testid="stHeader"] {
-        background-color: #F7F2E0 !important;
+        background-color: #F5F6FA !important;
     }
     footer {
         visibility: hidden;
@@ -116,342 +112,293 @@ st.markdown(
         visibility: hidden;
     }
 
-    /* Sidebar Night Bordeaux (#5B0015) */
+    /* Sidebar Putih Bersih (#FFFFFF) + Header Brand Pink-Ungu */
     [data-testid="stSidebar"] {
-        background-color: #5B0015 !important;
-        border-right: 1.5px solid #5B0015 !important;
+        background-color: #FFFFFF !important;
+        border-right: 1px solid #EAECEF !important;
     }
-    [data-testid="stSidebar"] * {
-        color: #F7F2E0;
+    [data-testid="stSidebar"] > div:first-child {
+        padding-top: 0 !important;
     }
-    .sidebar-brand {
-        padding: 0.2rem 0 1.25rem 0;
-        border-bottom: 1px solid rgba(247, 242, 224, 0.22);
-        margin-bottom: 1.15rem;
+    .sidebar-brand-banner {
+        background: linear-gradient(135deg, #EC407A 0%, #8E44AD 100%);
+        color: #FFFFFF;
+        padding: 1.35rem 1.25rem;
+        border-radius: 12px;
+        margin: 0.25rem 0 1.25rem 0;
+        box-shadow: 0 4px 12px rgba(233, 58, 125, 0.22);
     }
-    .sidebar-pill-tag {
+    .sidebar-brand-tag {
         display: inline-block;
-        background-color: #80AEE8;
-        color: #5B0015 !important;
-        font-family: 'Space Grotesk', sans-serif !important;
-        font-size: 0.7rem;
+        background-color: rgba(255, 255, 255, 0.2);
+        color: #FFFFFF !important;
+        font-size: 0.68rem;
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        padding: 0.25rem 0.65rem;
-        border-radius: 999px;
-        margin-bottom: 0.6rem;
+        padding: 0.2rem 0.55rem;
+        border-radius: 6px;
+        margin-bottom: 0.45rem;
     }
     .sidebar-brand-title {
-        color: #F7F2E0 !important;
-        font-family: 'Space Grotesk', sans-serif !important;
-        font-size: 1.2rem;
+        color: #FFFFFF !important;
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 1.18rem;
         font-weight: 700;
-        letter-spacing: -0.02em;
-        margin: 0 0 0.3rem 0;
+        margin: 0 0 0.2rem 0;
+        letter-spacing: -0.01em;
     }
     .sidebar-brand-sub {
-        color: #E2DAC5 !important;
-        font-size: 0.8rem;
-        line-height: 1.45;
+        color: rgba(255, 255, 255, 0.88) !important;
+        font-size: 0.76rem;
+        line-height: 1.4;
         margin: 0;
     }
     .sidebar-section-label {
-        color: #80AEE8 !important;
-        font-family: 'Space Grotesk', sans-serif !important;
-        font-size: 0.72rem;
+        color: #94A3B8 !important;
+        font-size: 0.71rem;
         font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.08em;
-        margin: 0 0 0.55rem 0;
+        letter-spacing: 0.07em;
+        margin: 0 0 0.5rem 0.25rem;
     }
 
-    /* Navigasi Vertikal di Sidebar: Aktif = Pill Cool Horizon (#80AEE8) + Teks #5B0015 */
+    /* Menu Navigasi Sidebar: Aktif = Pink #E93A7D + Garis Kiri 3px + BG #FDF2F8 */
     [data-testid="stSidebar"] [data-testid="stRadio"] > label {
         display: none !important;
     }
     [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] {
-        gap: 0.4rem !important;
+        gap: 0.3rem !important;
     }
     [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label {
         background-color: transparent !important;
-        border: 1px solid rgba(247, 242, 224, 0.16) !important;
-        border-radius: 999px !important;
-        padding: 0.62rem 1rem !important;
+        border-left: 3px solid transparent !important;
+        border-radius: 0 8px 8px 0 !important;
+        padding: 0.65rem 0.9rem !important;
         margin: 0 !important;
         cursor: pointer !important;
         width: 100% !important;
+        transition: all 0.15s ease;
     }
     [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label:hover {
-        background-color: rgba(247, 242, 224, 0.1) !important;
-        border-color: #80AEE8 !important;
+        background-color: #F8FAFC !important;
     }
     [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label > div:first-child {
         display: none !important;
     }
     [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label p {
-        color: #F7F2E0 !important;
+        color: #64748B !important;
         font-size: 0.88rem !important;
-        font-weight: 600 !important;
+        font-weight: 500 !important;
         margin: 0 !important;
     }
     [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked) {
-        background-color: #80AEE8 !important;
-        border-color: #80AEE8 !important;
+        background-color: #FDF2F8 !important;
+        border-left: 3px solid #E93A7D !important;
     }
     [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked) p {
-        color: #5B0015 !important;
+        color: #E93A7D !important;
         font-weight: 700 !important;
     }
 
-    /* Info Model Aktif di Sidebar Bawah */
+    /* Kartu Status Model di Sidebar Bawah */
     .sidebar-footer {
-        margin-top: 1.75rem;
+        margin-top: 1.5rem;
         padding-top: 1.15rem;
-        border-top: 1px solid rgba(247, 242, 224, 0.22);
+        border-top: 1px solid #EAECEF;
     }
-    .sidebar-badge {
-        background-color: rgba(247, 242, 224, 0.08);
-        border: 1px solid rgba(247, 242, 224, 0.2);
-        border-radius: 14px;
-        padding: 0.72rem 0.9rem;
-        margin-bottom: 0.6rem;
+    .sidebar-info-card {
+        background-color: #F8FAFC;
+        border: 1px solid #EAECEF;
+        border-radius: 10px;
+        padding: 0.68rem 0.85rem;
+        margin-bottom: 0.55rem;
     }
-    .sidebar-badge-head {
-        color: #F7F2E0 !important;
-        font-family: 'Space Grotesk', sans-serif !important;
-        font-size: 0.82rem;
-        font-weight: 700;
-        margin: 0 0 0.2rem 0;
+    .sidebar-info-head {
+        color: #1E293B !important;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin: 0 0 0.18rem 0;
         display: flex;
         align-items: center;
-        gap: 0.45rem;
+        gap: 0.42rem;
     }
-    .status-dot {
+    .dot-online {
         display: inline-block;
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background-color: #80AEE8;
+        background-color: #22C55E;
     }
-    .status-dot-warn {
+    .dot-offline {
         display: inline-block;
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background-color: #F7F2E0;
+        background-color: #F59E0B;
     }
-    .sidebar-badge-meta {
-        color: #E2DAC5 !important;
-        font-size: 0.74rem;
-        line-height: 1.38;
+    .sidebar-info-sub {
+        color: #64748B !important;
+        font-size: 0.73rem;
+        line-height: 1.35;
         margin: 0;
     }
 
-    /* Hero Banner / Header Tiap Halaman */
-    .page-header {
-        margin-bottom: 1.6rem;
-        padding-bottom: 1.15rem;
-        border-bottom: 1.5px solid #5B0015;
+    /* Header Halaman Dashboard */
+    .dashboard-header {
+        background-color: #FFFFFF;
+        border-radius: 12px;
+        padding: 1.25rem 1.5rem;
+        margin-bottom: 1.35rem;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+        border: 1px solid #EAECEF;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
     }
-    .page-tag-pill {
-        display: inline-block;
-        background-color: #5B0015;
-        color: #F7F2E0 !important;
-        font-family: 'Space Grotesk', sans-serif !important;
+    .header-breadcrumb {
+        color: #E93A7D;
         font-size: 0.72rem;
         font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.08em;
-        padding: 0.25rem 0.75rem;
-        border-radius: 999px;
-        margin-bottom: 0.55rem;
-    }
-    .page-title {
-        color: #5B0015 !important;
-        font-family: 'Space Grotesk', sans-serif !important;
-        font-size: 2rem;
-        font-weight: 700;
-        letter-spacing: -0.025em;
-        margin: 0 0 0.35rem 0;
-        line-height: 1.15;
-    }
-    .page-subtitle {
-        color: #5C474B !important;
-        font-size: 0.94rem;
-        line-height: 1.55;
+        letter-spacing: 0.07em;
         margin: 0;
     }
-    .section-title {
-        color: #5B0015 !important;
-        font-family: 'Space Grotesk', sans-serif !important;
-        font-size: 1.18rem;
+    .header-title {
+        color: #1E293B !important;
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 1.55rem;
         font-weight: 700;
-        letter-spacing: -0.02em;
-        margin: 1.35rem 0 0.8rem 0;
+        margin: 0;
+        letter-spacing: -0.015em;
+    }
+    .header-desc {
+        color: #64748B !important;
+        font-size: 0.88rem;
+        line-height: 1.5;
+        margin: 0;
+    }
+    .section-heading {
+        color: #1E293B !important;
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 1.05rem;
+        font-weight: 600;
+        margin: 1.25rem 0 0.75rem 0;
     }
 
-    /* 3 Gaya Kartu Flat (border-radius: 18px, Tanpa Shadow) */
-    .flat-card {
-        border-radius: 18px;
+    /* Kartu Konten Putih Bersih (White Admin Card) */
+    .white-card {
+        background-color: #FFFFFF;
+        border-radius: 12px;
         padding: 1.3rem 1.4rem;
-        margin-bottom: 0.9rem;
-        box-shadow: none !important;
+        margin-bottom: 1rem;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+        border: 1px solid #EAECEF;
     }
-    .card-white {
-        background-color: #FFFFFF;
-        border: 1.5px solid #E2DAC5;
-        color: #2A0D13;
-    }
-    .card-white-strong {
-        background-color: #FFFFFF;
-        border: 1.5px solid #5B0015;
-        color: #2A0D13;
-    }
-    .card-horizon {
-        background-color: #80AEE8;
-        border: 1.5px solid #5B0015;
-        color: #5B0015;
-    }
-    .card-bordeaux {
-        background-color: #5B0015;
-        border: 1.5px solid #5B0015;
-        color: #F7F2E0;
-    }
-
-    .card-kicker {
-        font-family: 'Space Grotesk', sans-serif !important;
-        font-size: 0.74rem;
+    .white-card-kicker {
+        color: #64748B;
+        font-size: 0.73rem;
         font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.06em;
-        margin: 0 0 0.3rem 0;
+        letter-spacing: 0.05em;
+        margin: 0 0 0.25rem 0;
     }
-    .card-white .card-kicker, .card-white-strong .card-kicker {
-        color: #5C474B;
+    .white-card-title {
+        color: #1E293B;
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 1.02rem;
+        font-weight: 600;
+        margin: 0 0 0.35rem 0;
     }
-    .card-horizon .card-kicker {
-        color: #5B0015;
-    }
-    .card-bordeaux .card-kicker {
-        color: #80AEE8;
-    }
-
-    .card-title {
-        font-family: 'Space Grotesk', sans-serif !important;
-        font-size: 1.06rem;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        margin: 0 0 0.3rem 0;
-    }
-    .card-white .card-title, .card-white-strong .card-title {
-        color: #5B0015;
-    }
-    .card-horizon .card-title {
-        color: #5B0015;
-    }
-    .card-bordeaux .card-title {
-        color: #F7F2E0;
-    }
-
-    .card-metric-big {
-        font-family: 'Space Grotesk', sans-serif !important;
-        font-size: 1.75rem;
-        font-weight: 700;
-        letter-spacing: -0.03em;
-        margin: 0.2rem 0 0.35rem 0;
-        line-height: 1.1;
-    }
-    .card-white .card-metric-big, .card-white-strong .card-metric-big, .card-horizon .card-metric-big {
-        color: #5B0015;
-    }
-    .card-bordeaux .card-metric-big {
-        color: #F7F2E0;
-    }
-
-    .card-sub {
+    .white-card-text {
+        color: #64748B;
         font-size: 0.84rem;
-        line-height: 1.48;
+        line-height: 1.5;
         margin: 0;
     }
-    .card-white .card-sub, .card-white-strong .card-sub {
-        color: #5C474B;
-    }
-    .card-horizon .card-sub {
-        color: #2A0D13;
-        font-weight: 500;
-    }
-    .card-bordeaux .card-sub {
-        color: #F7F2E0;
-    }
 
-    /* Tombol Utama (#5B0015, Teks #F7F2E0, Hover #7A001E) & Tombol Pill (#80AEE8, Teks #5B0015) */
-    div.stButton > button[kind="primary"], div.stDownloadButton > button {
-        background-color: #5B0015 !important;
-        color: #F7F2E0 !important;
-        border: 1.5px solid #5B0015 !important;
-        border-radius: 999px !important;
-        padding: 0.58rem 1.45rem !important;
-        font-family: 'Space Grotesk', sans-serif !important;
-        font-weight: 700 !important;
-        font-size: 0.88rem !important;
-        box-shadow: none !important;
+    /* 4 Warna Kartu Metrik Utama (KPI Cards, Teks Putih) */
+    .kpi-card {
+        border-radius: 12px;
+        padding: 1.25rem 1.35rem;
+        color: #FFFFFF;
+        margin-bottom: 1rem;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
     }
-    div.stButton > button[kind="primary"] *, div.stDownloadButton > button * {
-        color: #F7F2E0 !important;
+    .kpi-pink {
+        background: linear-gradient(135deg, #F04386 0%, #C72C7E 100%);
     }
-    div.stButton > button[kind="primary"]:hover, div.stDownloadButton > button:hover {
-        background-color: #7A001E !important;
-        border-color: #7A001E !important;
-        color: #F7F2E0 !important;
+    .kpi-purple {
+        background: linear-gradient(135deg, #7353BA 0%, #5B43B8 100%);
     }
-    div.stButton > button[kind="secondary"] {
-        background-color: #80AEE8 !important;
-        color: #5B0015 !important;
-        border: 1.5px solid #5B0015 !important;
-        border-radius: 999px !important;
-        padding: 0.45rem 0.95rem !important;
-        font-family: 'Space Grotesk', sans-serif !important;
-        font-weight: 700 !important;
-        font-size: 0.82rem !important;
-        box-shadow: none !important;
+    .kpi-blue {
+        background: linear-gradient(135deg, #29B6F6 0%, #4285F4 100%);
     }
-    div.stButton > button[kind="secondary"] * {
-        color: #5B0015 !important;
+    .kpi-orange {
+        background: linear-gradient(135deg, #FFB74D 0%, #FF7043 100%);
     }
-    div.stButton > button[kind="secondary"]:hover {
-        background-color: #6B9EE0 !important;
-        color: #5B0015 !important;
+    .kpi-label {
+        color: rgba(255, 255, 255, 0.88) !important;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin: 0 0 0.3rem 0;
     }
-
-    /* Input Area Putih Bersih dengan Border #E2DAC5 / Fokus #5B0015 */
-    .stTextArea textarea, .stTextInput input, [data-baseweb="select"] > div {
-        background-color: #FFFFFF !important;
-        border: 1.5px solid #E2DAC5 !important;
-        border-radius: 14px !important;
-        color: #2A0D13 !important;
-        font-size: 0.92rem !important;
-    }
-    .stTextArea textarea:focus, .stTextInput input:focus {
-        border-color: #5B0015 !important;
-        box-shadow: none !important;
-    }
-    .stTextArea label, .stTextInput label, .stSelectbox label, .stFileUploader label {
-        color: #5B0015 !important;
-        font-family: 'Space Grotesk', sans-serif !important;
-        font-weight: 700 !important;
-        font-size: 0.86rem !important;
-    }
-
-    /* Badge Sentimen & Bar Probabilitas Flat */
-    .pred-label-pill {
-        display: inline-block;
-        padding: 0.38rem 0.95rem;
-        border-radius: 999px;
-        font-family: 'Space Grotesk', sans-serif !important;
+    .kpi-value {
+        color: #FFFFFF !important;
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 1.75rem;
         font-weight: 700;
-        font-size: 0.88rem;
-        margin: 0.35rem 0 0.95rem 0;
+        margin: 0 0 0.3rem 0;
+        line-height: 1.15;
+    }
+    .kpi-meta {
+        color: rgba(255, 255, 255, 0.92) !important;
+        font-size: 0.79rem;
+        line-height: 1.4;
+        margin: 0;
+    }
+
+    /* Badge Pill Status Sentimen (Hijau #22C55E, Biru #38BDF8, Pink #EC4899) */
+    .status-pill {
+        display: inline-block;
+        padding: 0.28rem 0.72rem;
+        border-radius: 6px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: #FFFFFF !important;
+        letter-spacing: 0.01em;
+    }
+    .pill-positif {
+        background-color: #22C55E;
+    }
+    .pill-netral {
+        background-color: #38BDF8;
+    }
+    .pill-negatif {
+        background-color: #EC4899;
+    }
+
+    /* Hasil Prediksi Berdampingan & Bar Probabilitas */
+    .pred-header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 0.45rem 0 1rem 0;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid #F1F5F9;
+    }
+    .conf-number {
+        color: #1E293B;
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 1.35rem;
+        font-weight: 700;
+    }
+    .conf-caption {
+        color: #64748B;
+        font-size: 0.74rem;
+        font-weight: 500;
     }
     .prob-row {
         margin-bottom: 0.6rem;
@@ -459,16 +406,15 @@ st.markdown(
     .prob-header {
         display: flex;
         justify-content: space-between;
-        font-size: 0.8rem;
-        font-weight: 700;
-        color: #2A0D13;
+        font-size: 0.79rem;
+        font-weight: 600;
+        color: #1E293B;
         margin-bottom: 0.22rem;
     }
     .prob-track {
         width: 100%;
-        height: 9px;
-        background-color: #F7F2E0;
-        border: 1px solid #E2DAC5;
+        height: 8px;
+        background-color: #F1F5F9;
         border-radius: 999px;
         overflow: hidden;
     }
@@ -477,61 +423,114 @@ st.markdown(
         border-radius: 999px;
     }
     .preproc-code {
-        background-color: #FFFFFF;
-        border: 1.5px solid #E2DAC5;
-        border-radius: 12px;
-        padding: 0.7rem 0.9rem;
+        background-color: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        border-radius: 8px;
+        padding: 0.65rem 0.85rem;
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        font-size: 0.83rem;
-        color: #2A0D13;
+        font-size: 0.82rem;
+        color: #1E293B;
         word-break: break-word;
     }
 
-    /* Tabel Minimalis pada Kartu Putih (#FFFFFF) */
-    .table-card-wrapper {
-        background-color: #FFFFFF;
-        border: 1.5px solid #E2DAC5;
-        border-radius: 18px;
-        padding: 0.6rem 1.1rem;
-        margin: 0.4rem 0 1.2rem 0;
+    /* Tombol Utama Pink (#E93A7D, Hover #D81B60) & Tombol Sekunder */
+    div.stButton > button[kind="primary"], div.stDownloadButton > button {
+        background-color: #E93A7D !important;
+        color: #FFFFFF !important;
+        border: none !important;
+        border-radius: 8px !important;
+        padding: 0.55rem 1.35rem !important;
+        font-weight: 600 !important;
+        font-size: 0.88rem !important;
+        box-shadow: 0 2px 6px rgba(233, 58, 125, 0.25) !important;
     }
-    .minimal-table {
+    div.stButton > button[kind="primary"] *, div.stDownloadButton > button * {
+        color: #FFFFFF !important;
+    }
+    div.stButton > button[kind="primary"]:hover, div.stDownloadButton > button:hover {
+        background-color: #D81B60 !important;
+        color: #FFFFFF !important;
+    }
+    div.stButton > button[kind="secondary"] {
+        background-color: #F8FAFC !important;
+        color: #1E293B !important;
+        border: 1px solid #E2E8F0 !important;
+        border-radius: 8px !important;
+        padding: 0.45rem 0.85rem !important;
+        font-weight: 600 !important;
+        font-size: 0.8rem !important;
+        box-shadow: none !important;
+    }
+    div.stButton > button[kind="secondary"] * {
+        color: #1E293B !important;
+    }
+    div.stButton > button[kind="secondary"]:hover {
+        background-color: #FDF2F8 !important;
+        border-color: #E93A7D !important;
+    }
+    div.stButton > button[kind="secondary"]:hover * {
+        color: #E93A7D !important;
+    }
+
+    /* Input Area & Form Kontrol */
+    .stTextArea textarea, .stTextInput input, [data-baseweb="select"] > div {
+        background-color: #FFFFFF !important;
+        border: 1px solid #E2E8F0 !important;
+        border-radius: 8px !important;
+        color: #1E293B !important;
+        font-size: 0.9rem !important;
+    }
+    .stTextArea textarea:focus, .stTextInput input:focus {
+        border-color: #E93A7D !important;
+        box-shadow: 0 0 0 2px rgba(233, 58, 125, 0.12) !important;
+    }
+    .stTextArea label, .stTextInput label, .stSelectbox label, .stFileUploader label {
+        color: #1E293B !important;
+        font-weight: 600 !important;
+        font-size: 0.85rem !important;
+    }
+
+    /* Tabel Data Bergaya Order Status Table (Header Gelap #262D40) */
+    .admin-table-card {
+        background-color: #FFFFFF;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+        border: 1px solid #EAECEF;
+        margin-bottom: 1.15rem;
+    }
+    .admin-table {
         width: 100%;
         border-collapse: collapse;
         font-size: 0.86rem;
     }
-    .minimal-table th {
+    .admin-table th {
+        background-color: #262D40;
+        color: #FFFFFF;
         text-align: left;
-        color: #5B0015;
-        font-family: 'Space Grotesk', sans-serif !important;
-        font-weight: 700;
-        font-size: 0.76rem;
+        font-size: 12px;
+        font-weight: 600;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
-        padding: 0.8rem 0.85rem;
-        border-bottom: 1.5px solid #5B0015;
-        background-color: #FFFFFF;
+        letter-spacing: 0.04em;
+        padding: 0.85rem 1rem;
     }
-    .minimal-table td {
-        color: #2A0D13;
-        padding: 0.82rem 0.85rem;
-        border-bottom: 1px solid #E2DAC5;
+    .admin-table td {
+        background-color: #FFFFFF;
+        color: #1E293B;
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid #F1F5F9;
         vertical-align: top;
         line-height: 1.48;
     }
-    .minimal-table tr:last-child td {
+    .admin-table tr:last-child td {
         border-bottom: none;
     }
-    .row-highlight td {
-        background-color: #80AEE8;
-        color: #5B0015;
-        font-weight: 700;
+    .admin-table tr:hover td {
+        background-color: #F8FAFC;
     }
-
-    hr.thin-divider {
-        border: none;
-        border-top: 1.5px solid #5B0015;
-        margin: 1.85rem 0;
+    .admin-row-best td {
+        background-color: #FDF2F8;
+        font-weight: 600;
     }
     </style>
     """,
@@ -721,12 +720,21 @@ def prediksi_indobert(teks_list: list[str], ib_bundle: dict, batch_size: int = 3
     return hasil
 
 
-def render_kartu_prediksi(judul_model: str, subjudul_model: str, hasil: dict, is_highlight: bool = False) -> str:
+def render_pill_badge(label: str) -> str:
+    cls_map = {
+        "Positif": "pill-positif",
+        "Netral": "pill-netral",
+        "Negatif": "pill-negatif",
+    }
+    pill_cls = cls_map.get(label, "pill-netral")
+    return f'<span class="status-pill {pill_cls}">{label}</span>'
+
+
+def render_kartu_prediksi(judul_model: str, subjudul_model: str, hasil: dict) -> str:
     label = hasil["label"]
     conf = hasil["confidence"] * 100
     probs = hasil["probs"]
-    st_cfg = LABEL_STYLES.get(label, LABEL_STYLES["Netral"])
-    card_cls = "card-white-strong" if is_highlight else "card-white"
+    badge_html = render_pill_badge(label)
 
     bars_html = ""
     for k in ["Positif", "Netral", "Negatif"]:
@@ -740,12 +748,15 @@ def render_kartu_prediksi(judul_model: str, subjudul_model: str, hasil: dict, is
         )
 
     return (
-        f'<div class="flat-card {card_cls}">'
-        f'<p class="card-kicker">{subjudul_model}</p>'
-        f'<p class="card-title">{judul_model}</p>'
-        f'<div class="pred-label-pill" style="background-color:{st_cfg["pill_bg"]}; '
-        f'border:{st_cfg["pill_border"]}; color:{st_cfg["pill_text"]};">'
-        f"Prediksi: {label} &nbsp;&middot;&nbsp; Confidence {conf:.2f}%"
+        f'<div class="white-card">'
+        f'<p class="white-card-kicker">{subjudul_model}</p>'
+        f'<p class="white-card-title">{judul_model}</p>'
+        f'<div class="pred-header-row">'
+        f"<div>{badge_html}</div>"
+        f'<div style="text-align:right;">'
+        f'<span class="conf-caption">CONFIDENCE</span><br>'
+        f'<span class="conf-number">{conf:.2f}%</span>'
+        f"</div>"
         f"</div>"
         f"{bars_html}"
         f"</div>"
@@ -753,7 +764,7 @@ def render_kartu_prediksi(judul_model: str, subjudul_model: str, hasil: dict, is
 
 
 # ---------------------------------------------------------------------------
-# Inisialisasi Model & Navigasi Sidebar Night Bordeaux (#5B0015)
+# Inisialisasi Model & Navigasi Sidebar Putih Bersih
 # ---------------------------------------------------------------------------
 klasik_bundle = load_klasik_model()
 ib_bundle = load_indobert_model()
@@ -761,10 +772,10 @@ ib_bundle = load_indobert_model()
 with st.sidebar:
     st.markdown(
         """
-        <div class="sidebar-brand">
-            <span class="sidebar-pill-tag">TEXT MINING UAS</span>
-            <p class="sidebar-brand-title">Sentimen Kebijakan MBG</p>
-            <p class="sidebar-brand-sub">Komparasi ML Klasik dan Transformer pada Komentar YouTube</p>
+        <div class="sidebar-brand-banner">
+            <span class="sidebar-brand-tag">UAS TEXT MINING</span>
+            <p class="sidebar-brand-title">MBG Sentiment</p>
+            <p class="sidebar-brand-sub">Analytics Dashboard: ML Klasik vs Transformer IndoBERT</p>
         </div>
         <p class="sidebar-section-label">Menu Navigasi</p>
         """,
@@ -782,24 +793,24 @@ with st.sidebar:
         label_visibility="collapsed",
     )
 
-    ib_dot_cls = "status-dot" if ib_bundle.get("ready") else "status-dot-warn"
+    ib_dot_cls = "dot-online" if ib_bundle.get("ready") else "dot-offline"
     ib_status_txt = ib_bundle.get("sumber") if ib_bundle.get("ready") else "Belum Terhubung"
 
     st.markdown(
         f"""
         <div class="sidebar-footer">
             <p class="sidebar-section-label">Status Model Aktif</p>
-            <div class="sidebar-badge">
-                <p class="sidebar-badge-head"><span class="status-dot"></span>Logistic Regression V3</p>
-                <p class="sidebar-badge-meta">TF-IDF (1,2)-gram &middot; Balanced &middot; 10.052 fitur</p>
+            <div class="sidebar-info-card">
+                <p class="sidebar-info-head"><span class="dot-online"></span>Logistic Regression V3</p>
+                <p class="sidebar-info-sub">TF-IDF (1,2)-gram &middot; Balanced &middot; 10.052 fitur</p>
             </div>
-            <div class="sidebar-badge">
-                <p class="sidebar-badge-head"><span class="{ib_dot_cls}"></span>IndoBERT Base P1 (E4b)</p>
-                <p class="sidebar-badge-meta">Focal Loss (gamma=2,0) &middot; {ib_status_txt}</p>
+            <div class="sidebar-info-card">
+                <p class="sidebar-info-head"><span class="{ib_dot_cls}"></span>IndoBERT Base P1 (E4b)</p>
+                <p class="sidebar-info-sub">Focal Loss (gamma=2,0) &middot; {ib_status_txt}</p>
             </div>
-            <div class="sidebar-badge">
-                <p class="sidebar-badge-head">Dataset Terstratifikasi</p>
-                <p class="sidebar-badge-meta">1.300 komentar (1.040 latih / 260 uji, seed=42)</p>
+            <div class="sidebar-info-card">
+                <p class="sidebar-info-head">Dataset Terstratifikasi</p>
+                <p class="sidebar-info-sub">1.300 komentar (1.040 latih / 260 uji, seed=42)</p>
             </div>
         </div>
         """,
@@ -813,12 +824,12 @@ with st.sidebar:
 if halaman == "Prediksi Sentimen":
     st.markdown(
         """
-        <div class="page-header">
-            <span class="page-tag-pill">INFERENSI INTERAKTIF</span>
-            <h1 class="page-title">Prediksi Sentimen Komentar</h1>
-            <p class="page-subtitle">
-                Uji klasifikasi sentimen secara simultan menggunakan model Machine Learning Klasik terbaik
-                (Logistic Regression V3) dan Transformer (IndoBERT Seed 42).
+        <div class="dashboard-header">
+            <p class="header-breadcrumb">INFERENSI MODEL REAL-TIME</p>
+            <h1 class="header-title">Prediksi Sentimen Komentar</h1>
+            <p class="header-desc">
+                Uji klasifikasi sentimen komentar YouTube secara simultan menggunakan model Machine Learning Klasik
+                terbaik (Logistic Regression V3) dan Transformer (IndoBERT Seed 42).
             </p>
         </div>
         """,
@@ -833,11 +844,11 @@ if halaman == "Prediksi Sentimen":
     with col_quick:
         st.markdown(
             """
-            <div class="flat-card card-bordeaux">
-                <p class="card-kicker">SAMPEL UJI AKTUAL</p>
-                <p class="card-title">Contoh Komentar Cepat</p>
-                <p class="card-sub">
-                    Pilih salah satu sampel komentar YouTube di bawah ini untuk mengisi kolom input secara otomatis.
+            <div class="white-card" style="margin-bottom:0.65rem;">
+                <p class="white-card-kicker">SAMPEL UJI CEPAT</p>
+                <p class="white-card-title">Contoh Komentar YouTube</p>
+                <p class="white-card-text">
+                    Pilih salah satu kategori sampel komentar di bawah ini untuk mengisi kotak input secara otomatis.
                 </p>
             </div>
             """,
@@ -857,10 +868,10 @@ if halaman == "Prediksi Sentimen":
 
     with col_input:
         teks_input = st.text_area(
-            "Teks Komentar YouTube",
+            "Masukkan Teks Komentar YouTube",
             key="input_komentar",
             height=145,
-            placeholder="Masukkan komentar mengenai Program Makan Bergizi Gratis (MBG)...",
+            placeholder="Ketik atau tempel komentar mengenai Program Makan Bergizi Gratis (MBG)...",
         )
         jalankan_pred = st.button("Analisis Sentimen", type="primary")
 
@@ -871,7 +882,7 @@ if halaman == "Prediksi Sentimen":
             hasil_lr = prediksi_klasik([teks_input], klasik_bundle)[0]
             hasil_ib = prediksi_indobert([teks_input], ib_bundle)[0] if ib_bundle.get("ready") else None
 
-            st.markdown('<p class="section-title">Hasil Klasifikasi Model</p>', unsafe_allow_html=True)
+            st.markdown('<p class="section-heading">Hasil Klasifikasi Berdampingan</p>', unsafe_allow_html=True)
             out_kiri, out_kanan = st.columns(2, gap="large")
 
             with out_kiri:
@@ -880,7 +891,6 @@ if halaman == "Prediksi Sentimen":
                         "Logistic Regression (V3 Balanced)",
                         "Machine Learning Klasik Terbaik CV",
                         hasil_lr,
-                        is_highlight=False,
                     ),
                     unsafe_allow_html=True,
                 )
@@ -899,7 +909,6 @@ if halaman == "Prediksi Sentimen":
                             "IndoBERT Base P1 (E4b - Seed 42)",
                             "Transformer Fine-Tuned dengan Focal Loss",
                             hasil_ib,
-                            is_highlight=True,
                         ),
                         unsafe_allow_html=True,
                     )
@@ -913,22 +922,27 @@ if halaman == "Prediksi Sentimen":
                 else:
                     st.markdown(
                         f"""
-                        <div class="flat-card card-bordeaux">
-                            <p class="card-kicker">Transformer IndoBERT</p>
-                            <p class="card-title">Model Belum Tersedia</p>
-                            <p class="card-sub">{ib_bundle.get("error", "")}</p>
+                        <div class="white-card">
+                            <p class="white-card-kicker">Transformer IndoBERT</p>
+                            <p class="white-card-title">Model Belum Tersedia</p>
+                            <p class="white-card-text">{ib_bundle.get("error", "")}</p>
                         </div>
                         """,
                         unsafe_allow_html=True,
                     )
 
-    st.markdown('<hr class="thin-divider">', unsafe_allow_html=True)
-    st.markdown('<p class="section-title">Prediksi Batch melalui File CSV</p>', unsafe_allow_html=True)
+    st.markdown('<p class="section-heading">Prediksi Batch melalui Upload CSV</p>', unsafe_allow_html=True)
     st.markdown(
-        '<p class="page-subtitle" style="margin-bottom:0.85rem;">'
-        "Unggah file CSV yang memuat kolom <code>teks</code> untuk memproses klasifikasi sentimen secara massal "
-        "pada kedua model."
-        "</p>",
+        """
+        <div class="white-card" style="margin-bottom:0.75rem;">
+            <p class="white-card-kicker">PEMROSESAN MASSAL</p>
+            <p class="white-card-title">Unggah File CSV Komentar</p>
+            <p class="white-card-text">
+                Unggah file <code>.csv</code> yang memiliki kolom <code>teks</code> untuk menjalankan prediksi sentimen
+                secara massal pada Logistic Regression V3 dan IndoBERT Seed 42.
+            </p>
+        </div>
+        """,
         unsafe_allow_html=True,
     )
 
@@ -978,10 +992,10 @@ if halaman == "Prediksi Sentimen":
 elif halaman == "Evaluasi Model":
     st.markdown(
         """
-        <div class="page-header">
-            <span class="page-tag-pill">KOMPARASI METRIK UJI</span>
-            <h1 class="page-title">Evaluasi dan Perbandingan Model</h1>
-            <p class="page-subtitle">
+        <div class="dashboard-header">
+            <p class="header-breadcrumb">KOMPARASI PERFORMA UJI (N = 260)</p>
+            <h1 class="header-title">Evaluasi dan Perbandingan Model</h1>
+            <p class="header-desc">
                 Perbandingan metrik kinerja antara tiga algoritma Machine Learning Klasik (varian V3_norm_negasi_stem)
                 dan Transformer IndoBERT pada 260 data uji terstratifikasi.
             </p>
@@ -994,10 +1008,10 @@ elif halaman == "Evaluasi Model":
     with m1:
         st.markdown(
             """
-            <div class="flat-card card-white">
-                <p class="card-kicker">Naive Bayes (V3)</p>
-                <p class="card-metric-big">0,6780</p>
-                <p class="card-sub">Macro F1 &middot; Accuracy 75,77%<br>Prior Seragam (alpha=0,1)</p>
+            <div class="kpi-card kpi-pink">
+                <p class="kpi-label">IndoBERT (Seed 42)</p>
+                <p class="kpi-value">0,7237</p>
+                <p class="kpi-meta">Macro F1 &middot; Accuracy 77,69%<br>Rerata 3 Seed: 0,7382 &plusmn; 0,0128</p>
             </div>
             """,
             unsafe_allow_html=True,
@@ -1005,10 +1019,10 @@ elif halaman == "Evaluasi Model":
     with m2:
         st.markdown(
             """
-            <div class="flat-card card-white-strong">
-                <p class="card-kicker">Logistic Regression (V3)</p>
-                <p class="card-metric-big">0,6962</p>
-                <p class="card-sub">Macro F1 &middot; Accuracy 75,77%<br>Terbaik CV Latih (0,6573)</p>
+            <div class="kpi-card kpi-purple">
+                <p class="kpi-label">SVM LinearSVC (V3)</p>
+                <p class="kpi-value">0,6975</p>
+                <p class="kpi-meta">Macro F1 &middot; Accuracy 76,54%<br>Balanced Weight (C=1)</p>
             </div>
             """,
             unsafe_allow_html=True,
@@ -1016,10 +1030,10 @@ elif halaman == "Evaluasi Model":
     with m3:
         st.markdown(
             """
-            <div class="flat-card card-white">
-                <p class="card-kicker">SVM LinearSVC (V3)</p>
-                <p class="card-metric-big">0,6975</p>
-                <p class="card-sub">Macro F1 &middot; Accuracy 76,54%<br>Balanced Weight (C=1)</p>
+            <div class="kpi-card kpi-blue">
+                <p class="kpi-label">Logistic Regression (V3)</p>
+                <p class="kpi-value">0,6962</p>
+                <p class="kpi-meta">Macro F1 &middot; Accuracy 75,77%<br>Terbaik CV Latih (0,6573)</p>
             </div>
             """,
             unsafe_allow_html=True,
@@ -1027,25 +1041,48 @@ elif halaman == "Evaluasi Model":
     with m4:
         st.markdown(
             """
-            <div class="flat-card card-horizon">
-                <p class="card-kicker">IndoBERT (Seed 42)</p>
-                <p class="card-metric-big">0,7237</p>
-                <p class="card-sub">Macro F1 &middot; Accuracy 77,69%<br>Rerata 3 Seed: 0,7382 &plusmn; 0,0128</p>
+            <div class="kpi-card kpi-orange">
+                <p class="kpi-label">Naive Bayes (V3)</p>
+                <p class="kpi-value">0,6780</p>
+                <p class="kpi-meta">Macro F1 &middot; Accuracy 75,77%<br>Prior Seragam (alpha=0,1)</p>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-    st.markdown('<p class="section-title">Tabel Perbandingan Metrik pada Data Uji (n = 260)</p>', unsafe_allow_html=True)
+    st.markdown('<p class="section-heading">Visualisasi Metrik Utama dan Confusion Matrix</p>', unsafe_allow_html=True)
+    img_comp = load_image_cached("notebook/fig/perbandingan_model_akhir.png")
+    if img_comp is not None:
+        st.image(
+            img_comp,
+            caption="Perbandingan Metrik Utama (Macro) dan F1-Score per Kelas Sentimen pada 260 Data Uji",
+            width="stretch",
+        )
+
+    img_cm = load_image_cached("notebook/fig/cm_klasik_vs_indobert.png")
+    if img_cm is not None:
+        st.image(
+            img_cm,
+            caption="Perbandingan Confusion Matrix Data Uji (n = 260): Logistic Regression V3 vs IndoBERT Seed 42",
+            width="stretch",
+        )
+
+    st.markdown('<p class="section-heading">Tabel Perbandingan Metrik Lengkap (data/tabel_perbandingan_akhir.csv)</p>', unsafe_allow_html=True)
     df_comp = load_csv_data("data/tabel_perbandingan_akhir.csv")
     if not df_comp.empty:
         rows_html = ""
         for _, r in df_comp.iterrows():
             is_best = "IndoBERT" in str(r["Model"])
-            tr_cls = ' class="row-highlight"' if is_best else ""
+            tr_cls = ' class="admin-row-best"' if is_best else ""
+            status_badge = (
+                '<span class="status-pill pill-positif">Terbaik</span>'
+                if is_best
+                else '<span class="status-pill pill-netral">Baseline V3</span>'
+            )
             rows_html += (
                 f"<tr{tr_cls}>"
-                f"<td>{r['Model']}</td>"
+                f"<td><strong>{r['Model']}</strong></td>"
+                f"<td>{status_badge}</td>"
                 f"<td>{r['Accuracy']:.4f}</td>"
                 f"<td>{r['Precision']:.4f}</td>"
                 f"<td>{r['Recall']:.4f}</td>"
@@ -1057,11 +1094,12 @@ elif halaman == "Evaluasi Model":
             )
         st.markdown(
             f"""
-            <div class="table-card-wrapper">
-                <table class="minimal-table">
+            <div class="admin-table-card">
+                <table class="admin-table">
                     <thead>
                         <tr>
                             <th>Model</th>
+                            <th>Status</th>
                             <th>Accuracy</th>
                             <th>Macro Precision</th>
                             <th>Macro Recall</th>
@@ -1078,35 +1116,16 @@ elif halaman == "Evaluasi Model":
             unsafe_allow_html=True,
         )
 
-    st.markdown('<p class="section-title">Visualisasi Metrik dan Confusion Matrix</p>', unsafe_allow_html=True)
-    img_comp = load_image_cached("notebook/fig/perbandingan_model_akhir.png")
-    if img_comp is not None:
-        st.image(
-            img_comp,
-            caption="Perbandingan Metrik Utama dan F1-Score per Kelas Sentimen pada 260 Data Uji",
-            width="stretch",
-        )
-
-    img_cm = load_image_cached("notebook/fig/cm_klasik_vs_indobert.png")
-    if img_cm is not None:
-        st.image(
-            img_cm,
-            caption="Perbandingan Confusion Matrix Data Uji (n = 260): Logistic Regression V3 vs IndoBERT Seed 42",
-            width="stretch",
-        )
-
-    st.markdown('<hr class="thin-divider">', unsafe_allow_html=True)
     st.markdown(
-        '<p class="section-title">Uji Signifikansi Paired Bootstrap (5.000 Resampel Berpasangan, Seed = 42)</p>',
+        '<p class="section-heading">Uji Signifikansi Paired Bootstrap (5.000 Resampel Berpasangan, Seed = 42)</p>',
         unsafe_allow_html=True,
     )
-
     b_left, b_right = st.columns([3, 2], gap="large")
     with b_left:
         st.markdown(
             """
-            <div class="table-card-wrapper">
-                <table class="minimal-table">
+            <div class="admin-table-card">
+                <table class="admin-table">
                     <thead>
                         <tr>
                             <th>Perbandingan (A - B)</th>
@@ -1119,7 +1138,7 @@ elif halaman == "Evaluasi Model":
                     </thead>
                     <tbody>
                         <tr>
-                            <td>IndoBERT (Seed 42) - Logistic Regression (V3)</td>
+                            <td><strong>IndoBERT (Seed 42) - Logistic Regression (V3)</strong></td>
                             <td>0,7237</td>
                             <td>0,6962</td>
                             <td>+0,0275</td>
@@ -1127,7 +1146,7 @@ elif halaman == "Evaluasi Model":
                             <td>0,4148</td>
                         </tr>
                         <tr>
-                            <td>IndoBERT (Seed 42) - SVM LinearSVC (V3)</td>
+                            <td><strong>IndoBERT (Seed 42) - SVM LinearSVC (V3)</strong></td>
                             <td>0,7237</td>
                             <td>0,6975</td>
                             <td>+0,0263</td>
@@ -1135,7 +1154,7 @@ elif halaman == "Evaluasi Model":
                             <td>0,4840</td>
                         </tr>
                         <tr>
-                            <td>IndoBERT (Rerata 3 Seed) - Logistic Regression (V3)</td>
+                            <td><strong>IndoBERT (Rerata 3 Seed) - Logistic Regression (V3)</strong></td>
                             <td>0,7382</td>
                             <td>0,6962</td>
                             <td>+0,0419</td>
@@ -1152,10 +1171,10 @@ elif halaman == "Evaluasi Model":
     with b_right:
         st.markdown(
             """
-            <div class="flat-card card-bordeaux">
-                <p class="card-kicker">Rincian Irisan Kesalahan (n = 260)</p>
-                <p class="card-title">Logistic Regression V3 vs IndoBERT</p>
-                <p class="card-sub">
+            <div class="white-card">
+                <p class="white-card-kicker">KOMPARASI KESALAHAN (N = 260)</p>
+                <p class="white-card-title">Irisan Prediksi LR V3 vs IndoBERT</p>
+                <p class="white-card-text">
                     &middot; Salah di Logistic Regression V3: <strong>63 komentar (24,23%)</strong><br>
                     &middot; Salah di IndoBERT Seed 42: <strong>58 komentar (22,31%)</strong><br>
                     &middot; Salah di kedua model: <strong>34 komentar</strong><br>
@@ -1167,27 +1186,27 @@ elif halaman == "Evaluasi Model":
             unsafe_allow_html=True,
         )
 
-    st.markdown('<p class="section-title">Temuan Analisis Evaluasi UAS</p>', unsafe_allow_html=True)
+    st.markdown('<p class="section-heading">Ringkasan Jawaban Analisis Hasil UAS</p>', unsafe_allow_html=True)
     a1, a2 = st.columns(2, gap="medium")
     with a1:
         st.markdown(
             """
-            <div class="flat-card card-horizon">
-                <p class="card-kicker">1. Performa Terbaik</p>
-                <p class="card-title">IndoBERT E4b (Focal Loss, P1)</p>
-                <p class="card-sub">
-                    IndoBERT meraih skor tertinggi pada seluruh metrik utama (Seed 42: Accuracy 0,7769, Macro F1 0,7237;
-                    rerata 3 seed: Accuracy 0,7910, Macro F1 0,7382 &plusmn; 0,0128). Peningkatan terbesar terjadi pada
-                    kelas minoritas Positif (F1 naik dari 0,5667 pada LR V3 menjadi 0,6129).
+            <div class="white-card">
+                <p class="white-card-kicker">1. MODEL TERBAIK</p>
+                <p class="white-card-title">IndoBERT E4b (Focal Loss, P1)</p>
+                <p class="white-card-text">
+                    IndoBERT memberikan performa terbaik pada data uji (Seed 42: Accuracy 0,7769, Macro F1 0,7237;
+                    rerata 3 seed: Accuracy 0,7910, Macro F1 0,7382 &plusmn; 0,0128), mengungguli SVM V3 (0,6975) dan
+                    Logistic Regression V3 (0,6962) terutama pada deteksi kelas minoritas Positif (F1 0,6129).
                 </p>
             </div>
-            <div class="flat-card card-white-strong">
-                <p class="card-kicker">3. Kalimat yang Sering Salah Diprediksi</p>
-                <p class="card-title">Sarkasme, Mixed Sentiment, dan Kritik Implisit</p>
-                <p class="card-sub">
-                    Kesalahan paling banyak terjadi pada sindiran yang memakai kata pujian, komentar dengan dua klausa
-                    berlawanan (memuji niat tetapi mengkritik implementasi), keluhan berbentuk narasi/humor tanpa kata
-                    negatif eksplisit, serta dukungan yang bergantung pada deretan emoji.
+            <div class="white-card">
+                <p class="white-card-kicker">3. KALIMAT YANG SERING SALAH DIPREDIKSI</p>
+                <p class="white-card-title">Sarkasme, Mixed Sentiment, dan Kritik Implisit</p>
+                <p class="white-card-text">
+                    Kesalahan terkonsentrasi pada sindiran memakai kata pujian, komentar dengan dua klausa berlawanan
+                    (memuji niat tetapi menolak tata kelola), kritik berbentuk cerita/humor tanpa kata keluhan eksplisit,
+                    serta kalimat singkat yang sentimennya dibawa oleh emoji.
                 </p>
             </div>
             """,
@@ -1196,22 +1215,22 @@ elif halaman == "Evaluasi Model":
     with a2:
         st.markdown(
             """
-            <div class="flat-card card-white-strong">
-                <p class="card-kicker">2. Apakah Transformer Selalu Lebih Baik?</p>
-                <p class="card-title">Tidak Secara Mutlak pada Setiap Kondisi</p>
-                <p class="card-sub">
-                    Selang kepercayaan 95% paired bootstrap [-0,0390, +0,0927] masih memuat nol akibat ukuran kelas
-                    minoritas Positif yang kecil (28 sampel uji, rasio imbalance 5,68:1). Selain itu, terdapat 24 sampel
-                    uji di mana LR V3 benar saat IndoBERT salah, dengan biaya komputasi klasik yang jauh lebih rendah.
+            <div class="white-card">
+                <p class="white-card-kicker">2. APAKAH TRANSFORMER SELALU LEBIH BAIK?</p>
+                <p class="white-card-title">Tidak Secara Mutlak pada Setiap Kondisi</p>
+                <p class="white-card-text">
+                    Selang kepercayaan 95% paired bootstrap [-0,0390, +0,0927] masih memuat nol akibat class imbalance
+                    5,68:1 (hanya 28 sampel uji Positif). Selain itu, terdapat 24 kasus di mana LR V3 benar saat
+                    IndoBERT salah, dengan kebutuhan komputasi klasik yang jauh lebih ringan.
                 </p>
             </div>
-            <div class="flat-card card-bordeaux">
-                <p class="card-kicker">4. Faktor Penyebab Kesalahan</p>
-                <p class="card-title">Bias Leksikal, Penghapusan Emoji P1, dan Typo</p>
-                <p class="card-sub">
-                    Kata bermuatan konflik/masalah (dikorupsi, sabotase, miskin) memicu prediksi Negatif meskipun
-                    konteks kalimat mendukung atau netral. Penghapusan emoji di luar vocab pada P1 serta ejaan tidak
-                    baku yang memecah subword juga mengurangi akurasi.
+            <div class="white-card">
+                <p class="white-card-kicker">4. FAKTOR PENYEBAB KESALAHAN</p>
+                <p class="white-card-title">Bias Kata Kunci, Penghapusan Emoji P1, dan Typo</p>
+                <p class="white-card-text">
+                    Kata bermuatan masalah (dikorupsi, sabotase, miskin) menarik prediksi ke Negatif meskipun konteks
+                    mendukung atau netral. Penghapusan emoji di luar vocab pada P1 serta ejaan tidak baku yang memecah
+                    subword turut menurunkan akurasi.
                 </p>
             </div>
             """,
@@ -1225,10 +1244,10 @@ elif halaman == "Evaluasi Model":
 elif halaman == "Eksplorasi Data":
     st.markdown(
         """
-        <div class="page-header">
-            <span class="page-tag-pill">PROFIL KORPUS YOUTUBE</span>
-            <h1 class="page-title">Eksplorasi Data (EDA)</h1>
-            <p class="page-subtitle">
+        <div class="dashboard-header">
+            <p class="header-breadcrumb">PROFIL DATASET KOMENTAR YOUTUBE</p>
+            <h1 class="header-title">Eksplorasi Data (EDA)</h1>
+            <p class="header-desc">
                 Karakteristik distribusi sentimen, panjang token subword, frekuensi kosakata, dan pola temporal
                 pada 1.300 komentar YouTube terkait Program Makan Bergizi Gratis.
             </p>
@@ -1241,10 +1260,10 @@ elif halaman == "Eksplorasi Data":
     with e1:
         st.markdown(
             """
-            <div class="flat-card card-horizon">
-                <p class="card-kicker">Ukuran Korpus</p>
-                <p class="card-metric-big">1.300</p>
-                <p class="card-sub">Komentar YouTube bersih<br>0 nilai kosong &middot; 0 duplikat</p>
+            <div class="kpi-card kpi-pink">
+                <p class="kpi-label">Total Komentar</p>
+                <p class="kpi-value">1.300</p>
+                <p class="kpi-meta">Komentar YouTube bersih<br>0 nilai kosong &middot; 0 duplikat</p>
             </div>
             """,
             unsafe_allow_html=True,
@@ -1252,10 +1271,10 @@ elif halaman == "Eksplorasi Data":
     with e2:
         st.markdown(
             """
-            <div class="flat-card card-white-strong">
-                <p class="card-kicker">Distribusi 3 Kelas</p>
-                <p class="card-metric-big">60% / 29% / 11%</p>
-                <p class="card-sub">Netral 784 &middot; Negatif 378 &middot; Positif 138</p>
+            <div class="kpi-card kpi-purple">
+                <p class="kpi-label">3 Kelas Sentimen</p>
+                <p class="kpi-value">60% / 29% / 11%</p>
+                <p class="kpi-meta">Netral 784 &middot; Negatif 378 &middot; Positif 138</p>
             </div>
             """,
             unsafe_allow_html=True,
@@ -1263,10 +1282,10 @@ elif halaman == "Eksplorasi Data":
     with e3:
         st.markdown(
             """
-            <div class="flat-card card-bordeaux">
-                <p class="card-kicker">Rasio Imbalance</p>
-                <p class="card-metric-big">5,68 : 1</p>
-                <p class="card-sub">Netral terhadap Positif<br>Menuntut evaluasi Macro F1</p>
+            <div class="kpi-card kpi-blue">
+                <p class="kpi-label">Rasio Imbalance</p>
+                <p class="kpi-value">5,68 : 1</p>
+                <p class="kpi-meta">Netral terhadap Positif<br>Menuntut evaluasi Macro F1</p>
             </div>
             """,
             unsafe_allow_html=True,
@@ -1274,16 +1293,16 @@ elif halaman == "Eksplorasi Data":
     with e4:
         st.markdown(
             """
-            <div class="flat-card card-white">
-                <p class="card-kicker">Rentang Waktu</p>
-                <p class="card-metric-big">2024 – 2026</p>
-                <p class="card-sub">Maret 2024 s.d. November 2026<br>33 bulan kalender kontinu</p>
+            <div class="kpi-card kpi-orange">
+                <p class="kpi-label">Rentang Waktu</p>
+                <p class="kpi-value">2024 – 2026</p>
+                <p class="kpi-meta">Maret 2024 s.d. November 2026<br>33 bulan kalender kontinu</p>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-    st.markdown('<p class="section-title">Visualisasi Distribusi dan Frekuensi Kata</p>', unsafe_allow_html=True)
+    st.markdown('<p class="section-heading">Galeri Visualisasi Exploratory Data Analysis</p>', unsafe_allow_html=True)
     g1, g2 = st.columns(2, gap="medium")
     with g1:
         img_lbl = load_image_cached("notebook/fig/eda_label.png")
@@ -1312,9 +1331,7 @@ elif halaman == "Eksplorasi Data":
         if img_wkt is not None:
             st.image(img_wkt, caption="Distribusi Temporal Bulanan (Maret 2024 – November 2026)", width="stretch")
 
-    st.markdown('<hr class="thin-divider">', unsafe_allow_html=True)
-    st.markdown('<p class="section-title">Penjelajah Sampel Dataset (data/data_label.csv)</p>', unsafe_allow_html=True)
-
+    st.markdown('<p class="section-heading">Penjelajah Sampel Dataset (data/data_label.csv)</p>', unsafe_allow_html=True)
     df_label = load_csv_data("data/data_label.csv")
     if not df_label.empty:
         f1, f2 = st.columns([1, 2], gap="medium")
@@ -1350,11 +1367,11 @@ elif halaman == "Eksplorasi Data":
 elif halaman == "Error Analysis":
     st.markdown(
         """
-        <div class="page-header">
-            <span class="page-tag-pill">DIAGNOSTIK KESALAHAN PREDIKSI</span>
-            <h1 class="page-title">Error Analysis Kualitatif</h1>
-            <p class="page-subtitle">
-                Analisis mendalam terhadap 12 sampel salah prediksi IndoBERT (Seed 42) yang mewakili seluruh
+        <div class="dashboard-header">
+            <p class="header-breadcrumb">DIAGNOSTIK SALAH KLASIFIKASI</p>
+            <h1 class="header-title">Error Analysis Kualitatif</h1>
+            <p class="header-desc">
+                Bedah mendalam terhadap 12 sampel salah prediksi IndoBERT (Seed 42) yang mewakili seluruh
                 6 kombinasi kesalahan antar-kelas pada data uji.
             </p>
         </div>
@@ -1366,10 +1383,10 @@ elif halaman == "Error Analysis":
     with p1:
         st.markdown(
             """
-            <div class="flat-card card-bordeaux">
-                <p class="card-kicker">Pola 1</p>
-                <p class="card-title">Sarkasme Implisit</p>
-                <p class="card-sub">
+            <div class="white-card">
+                <p class="white-card-kicker">POLA KESALAHAN 1</p>
+                <p class="white-card-title">Sarkasme Implisit</p>
+                <p class="white-card-text">
                     Penggunaan kata pujian permukaan ("iklan pasti sangat bagus") untuk menyindir realitas implementasi
                     di lapangan (ID 232).
                 </p>
@@ -1380,10 +1397,10 @@ elif halaman == "Error Analysis":
     with p2:
         st.markdown(
             """
-            <div class="flat-card card-white-strong">
-                <p class="card-kicker">Pola 2</p>
-                <p class="card-title">Mixed Sentiment</p>
-                <p class="card-sub">
+            <div class="white-card">
+                <p class="white-card-kicker">POLA KESALAHAN 2</p>
+                <p class="white-card-title">Mixed Sentiment</p>
+                <p class="white-card-text">
                     Komentar memuat pujian terhadap niat kebijakan sekaligus penolakan terhadap pengelolaan atau syarat
                     anti-korupsi (ID 742, ID 126).
                 </p>
@@ -1394,10 +1411,10 @@ elif halaman == "Error Analysis":
     with p3:
         st.markdown(
             """
-            <div class="flat-card card-horizon">
-                <p class="card-kicker">Pola 3</p>
-                <p class="card-title">Hilangnya Emoji di P1</p>
-                <p class="card-sub">
+            <div class="white-card">
+                <p class="white-card-kicker">POLA KESALAHAN 3</p>
+                <p class="white-card-title">Hilangnya Emoji di P1</p>
+                <p class="white-card-text">
                     Kalimat deklaratif yang ekspresi afeksinya dibawa oleh deretan emoji kehilangan sinyal sentimen saat
                     emoji dihapus (ID 1009, ID 193, ID 254).
                 </p>
@@ -1408,10 +1425,10 @@ elif halaman == "Error Analysis":
     with p4:
         st.markdown(
             """
-            <div class="flat-card card-white">
-                <p class="card-kicker">Pola 4</p>
-                <p class="card-title">Bias Kata Kunci</p>
-                <p class="card-sub">
+            <div class="white-card">
+                <p class="white-card-kicker">POLA KESALAHAN 4</p>
+                <p class="white-card-title">Bias Kata Kunci</p>
+                <p class="white-card-text">
                     Kemunculan leksikon negatif/konflik (sabotase, miskin, turunkan harga) menggeser prediksi ke Negatif
                     pada komentar pembelaan atau netral (ID 528, ID 29, ID 54).
                 </p>
@@ -1420,7 +1437,7 @@ elif halaman == "Error Analysis":
             unsafe_allow_html=True,
         )
 
-    st.markdown('<p class="section-title">Daftar 12 Kasus Salah Prediksi Representatif</p>', unsafe_allow_html=True)
+    st.markdown('<p class="section-heading">Tabel 12 Kasus Salah Prediksi Representatif</p>', unsafe_allow_html=True)
     df_err = load_csv_data("data/error_analysis_final.csv")
     if not df_err.empty:
         df_err["Pasangan Kesalahan"] = df_err["Label Sebenarnya"] + " -> " + df_err["Prediksi"]
@@ -1437,23 +1454,25 @@ elif halaman == "Error Analysis":
 
         rows_err_html = ""
         for _, r in df_err_tampil.iterrows():
+            pill_akt = render_pill_badge(str(r["Label Sebenarnya"]))
+            pill_prd = render_pill_badge(str(r["Prediksi"]))
             rows_err_html += (
                 f"<tr>"
-                f"<td><strong>{int(r['ID'])}</strong></td>"
-                f"<td>{r['Label Sebenarnya']}</td>"
-                f"<td>{r['Prediksi']}</td>"
+                f"<td><strong>#{int(r['ID'])}</strong></td>"
+                f"<td>{pill_akt}</td>"
+                f"<td>{pill_prd}</td>"
                 f"<td>{r['Teks']}</td>"
                 f"<td>{r['Analisis']}</td>"
                 f"</tr>"
             )
         st.markdown(
             f"""
-            <div class="table-card-wrapper">
-                <table class="minimal-table">
+            <div class="admin-table-card">
+                <table class="admin-table">
                     <thead>
                         <tr>
                             <th>ID</th>
-                            <th>Aktual</th>
+                            <th>Label Sebenarnya</th>
                             <th>Prediksi</th>
                             <th>Teks Komentar</th>
                             <th>Analisis Penyebab Kesalahan</th>
