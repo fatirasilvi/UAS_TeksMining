@@ -1,0 +1,6 @@
+{
+  "max_len_terbaik": 128,
+  "waktu_max_len_terbaik": "2026-11-27 12:23:55",
+  "loss_terbaik_untuk_E5": "focal",
+  "waktu_loss_terbaik_untuk_E5": "2026-11-27 13:04:06"
+}

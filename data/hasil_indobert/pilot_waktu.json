@@ -1,0 +1,21 @@
+{
+  "catatan": "ESTIMASI batas atas (5 epoch penuh tanpa early stopping, dari waktu pilot); bukan hasil eksperimen",
+  "gpu": "Tesla T4",
+  "fp16": true,
+  "pengukuran": [
+    {
+      "max_len": 128,
+      "detik_per_epoch": 28.59,
+      "puncak_memori_gpu_gb": 2.41876220703125
+    },
+    {
+      "max_len": 256,
+      "detik_per_epoch": 26.49,
+      "puncak_memori_gpu_gb": 3.192042827606201
+    }
+  ],
+  "estimasi_total_menit_18_run_batas_atas_jika_semua_run_memakai_max_len_ini": {
+    "128": 42.9,
+    "256": 39.7
+  }
+}

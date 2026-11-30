@@ -1,0 +1,11 @@
+{
+  "poin": [
+    "Konfigurasi terpilih (hanya dari Inner-Validation): E4b - IndoBERT P1 | Focal Loss (gamma=2); max_length=128; preprocessing=P1; loss=focal.",
+    "Inner-Validation Macro F1 (3 seed): 0.6920 +/- 0.0241; per seed: {'42': 0.7165, '100': 0.691, '2026': 0.6684}.",
+    "Test (n=260), seed 42: Macro F1 0.7237, akurasi 0.7769, F1 Positif 0.6129.",
+    "Test, rata-rata skor 3 seed terpisah (IndoBERT_mean3seed, bukan ensemble): Macro F1 0.7382 +/- 0.0128; F1 Negatif/Netral/Positif = 0.7516/0.8445/0.6185.",
+    "Baseline klasik V3 pada test yang sama: LR 0.6962; SVM 0.6975.",
+    "Paired bootstrap IndoBERT_seed42 vs LR_V3: selisih = +0.0275, CI95 [-0.0390, +0.0927] -> belum didukung bukti statistik (CI95 persentil memuat 0).",
+    "Paired bootstrap IndoBERT_seed42 vs SVM_V3: selisih = +0.0263, CI95 [-0.0485, +0.1034] -> belum didukung bukti statistik (CI95 persentil memuat 0)."
+  ]
+}

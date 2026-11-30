@@ -1,0 +1,51 @@
+{
+  "eksperimen": "E4b",
+  "nama": "IndoBERT P1 | Focal Loss (gamma=2)",
+  "model": "indobenchmark/indobert-base-p1",
+  "preprocessing": "P1",
+  "max_length": 128,
+  "loss": "focal",
+  "seeds": [
+    42,
+    100,
+    2026
+  ],
+  "seed_utama": 42,
+  "hyperparameter": {
+    "model_name": "indobenchmark/indobert-base-p1",
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "batch_train": 16,
+    "batch_eval": 32,
+    "max_epochs": 5,
+    "warmup_ratio": 0.1,
+    "scheduler": "linear",
+    "max_grad_norm": 1.0,
+    "early_stopping_patience": 2,
+    "focal_gamma": 2.0,
+    "focal_alpha": "sqrt"
+  },
+  "fp16": true,
+  "val_f1_macro_mean": 0.691982,
+  "val_f1_macro_sd": 0.024081,
+  "val_f1_macro_per_seed": {
+    "42": 0.7165,
+    "100": 0.691,
+    "2026": 0.6684
+  },
+  "label2id": {
+    "Negatif": 0,
+    "Netral": 1,
+    "Positif": 2
+  },
+  "id2label": {
+    "0": "Negatif",
+    "1": "Netral",
+    "2": "Positif"
+  },
+  "kriteria": "rerata Macro F1 Inner-Validation 3 seed; tie-break: SD lebih kecil, lalu urutan E1..E5",
+  "test_digunakan_untuk_seleksi": false,
+  "sha256_hasil_validasi_csv": "120c9e1bfa5ea23c30c5053f679c063050b748d81bd85e25a1cbcf5a1af00d2b",
+  "sha256_kamus_p2": "896c56d1cbbcfa3b5f5f3c43348fa799e02e5120b5f5d4a0b43b104288eb3576",
+  "waktu_pembekuan": "2026-11-27 13:20:22"
+}

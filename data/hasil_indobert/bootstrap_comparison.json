@@ -1,0 +1,164 @@
+{
+  "pengaturan": {
+    "n_resampel": 5000,
+    "seed_bootstrap": 42,
+    "n_test": 260,
+    "ci_persen": 95,
+    "metode_ci": "percentile bootstrap confidence interval (persentil 2,5% dan 97,5% dari distribusi selisih Macro F1 berpasangan)",
+    "formula_p_value": "min(1.0, 2 * min(mean(delta_boot <= 0), mean(delta_boot >= 0)))",
+    "keterbatasan_p_value": "Aproksimasi ekor percentile bootstrap (bukan uji permutasi eksak di bawah H0); resolusi minimum dua sisi = 0.000400; hanya memodelkan variasi sampel uji terbatas (n=260, Positif=28), bukan variasi seed/training maupun derau label. Keputusan signifikansi wajib merujuk pada apakah CI95 persentil memuat 0.",
+    "definisi_IndoBERT_mean3seed": "Rata-rata aritmetika skor Macro F1 dari tiga model seed terpisah (42, 100, 2026), BUKAN ensemble logit/voting.",
+    "indeks_resampel": "sama untuk semua model (berpasangan)",
+    "perbandingan_utama": "IndoBERT_seed42 vs LR_V3 dan vs SVM_V3",
+    "eksperimen_indobert": "E4b",
+    "smoke": false
+  },
+  "baseline": {
+    "LR_V3": {
+      "sumber": "data/pred_klasik_uji.csv kolom pred_TERBAIK_Logistic_Regression",
+      "f1_macro_uji": 0.696237
+    },
+    "SVM_V3": {
+      "sumber": "data/hasil_indobert/baseline_pred_svm_v3_uji.csv (diaudit cocok 260/260 dengan model/tfidf.pkl + model/svm.pkl)",
+      "f1_macro_uji": 0.69746
+    }
+  },
+  "f1_macro_uji": {
+    "LR_V3": 0.696237,
+    "SVM_V3": 0.69746,
+    "IndoBERT_seed42": 0.723734,
+    "IndoBERT_seed100": 0.74275,
+    "IndoBERT_seed2026": 0.74802,
+    "IndoBERT_mean3seed": 0.738168
+  },
+  "ci95_marginal": {
+    "LR_V3": [
+      0.6232,
+      0.7619
+    ],
+    "SVM_V3": [
+      0.6176,
+      0.7665
+    ],
+    "IndoBERT_seed42": [
+      0.6526,
+      0.7856
+    ],
+    "IndoBERT_seed100": [
+      0.6735,
+      0.8052
+    ],
+    "IndoBERT_seed2026": [
+      0.6766,
+      0.8118
+    ],
+    "IndoBERT_mean3seed": [
+      0.6742,
+      0.7945
+    ]
+  },
+  "perbandingan": [
+    {
+      "model_A": "IndoBERT_seed42",
+      "model_B": "LR_V3",
+      "f1_A": 0.7237,
+      "f1_B": 0.6962,
+      "selisih_F1_A_minus_B": 0.0275,
+      "CI95_bawah": -0.039,
+      "CI95_atas": 0.0927,
+      "p_value_dua_sisi_aproks": 0.4148,
+      "CI_tidak_memuat_0": false,
+      "kesimpulan_prosedural": "belum didukung bukti statistik (CI95 persentil memuat 0)"
+    },
+    {
+      "model_A": "IndoBERT_seed42",
+      "model_B": "SVM_V3",
+      "f1_A": 0.7237,
+      "f1_B": 0.6975,
+      "selisih_F1_A_minus_B": 0.0263,
+      "CI95_bawah": -0.0485,
+      "CI95_atas": 0.1034,
+      "p_value_dua_sisi_aproks": 0.484,
+      "CI_tidak_memuat_0": false,
+      "kesimpulan_prosedural": "belum didukung bukti statistik (CI95 persentil memuat 0)"
+    },
+    {
+      "model_A": "IndoBERT_seed100",
+      "model_B": "LR_V3",
+      "f1_A": 0.7428,
+      "f1_B": 0.6962,
+      "selisih_F1_A_minus_B": 0.0465,
+      "CI95_bawah": -0.0157,
+      "CI95_atas": 0.109,
+      "p_value_dua_sisi_aproks": 0.1352,
+      "CI_tidak_memuat_0": false,
+      "kesimpulan_prosedural": "belum didukung bukti statistik (CI95 persentil memuat 0)"
+    },
+    {
+      "model_A": "IndoBERT_seed100",
+      "model_B": "SVM_V3",
+      "f1_A": 0.7428,
+      "f1_B": 0.6975,
+      "selisih_F1_A_minus_B": 0.0453,
+      "CI95_bawah": -0.0244,
+      "CI95_atas": 0.1177,
+      "p_value_dua_sisi_aproks": 0.19,
+      "CI_tidak_memuat_0": false,
+      "kesimpulan_prosedural": "belum didukung bukti statistik (CI95 persentil memuat 0)"
+    },
+    {
+      "model_A": "IndoBERT_seed2026",
+      "model_B": "LR_V3",
+      "f1_A": 0.748,
+      "f1_B": 0.6962,
+      "selisih_F1_A_minus_B": 0.0518,
+      "CI95_bawah": -0.0137,
+      "CI95_atas": 0.1167,
+      "p_value_dua_sisi_aproks": 0.1228,
+      "CI_tidak_memuat_0": false,
+      "kesimpulan_prosedural": "belum didukung bukti statistik (CI95 persentil memuat 0)"
+    },
+    {
+      "model_A": "IndoBERT_seed2026",
+      "model_B": "SVM_V3",
+      "f1_A": 0.748,
+      "f1_B": 0.6975,
+      "selisih_F1_A_minus_B": 0.0506,
+      "CI95_bawah": -0.0218,
+      "CI95_atas": 0.123,
+      "p_value_dua_sisi_aproks": 0.1668,
+      "CI_tidak_memuat_0": false,
+      "kesimpulan_prosedural": "belum didukung bukti statistik (CI95 persentil memuat 0)"
+    },
+    {
+      "model_A": "IndoBERT_mean3seed",
+      "model_B": "LR_V3",
+      "f1_A": 0.7382,
+      "f1_B": 0.6962,
+      "selisih_F1_A_minus_B": 0.0419,
+      "CI95_bawah": -0.0161,
+      "CI95_atas": 0.0998,
+      "p_value_dua_sisi_aproks": 0.154,
+      "CI_tidak_memuat_0": false,
+      "kesimpulan_prosedural": "belum didukung bukti statistik (CI95 persentil memuat 0)"
+    },
+    {
+      "model_A": "IndoBERT_mean3seed",
+      "model_B": "SVM_V3",
+      "f1_A": 0.7382,
+      "f1_B": 0.6975,
+      "selisih_F1_A_minus_B": 0.0407,
+      "CI95_bawah": -0.0259,
+      "CI95_atas": 0.1079,
+      "p_value_dua_sisi_aproks": 0.226,
+      "CI_tidak_memuat_0": false,
+      "kesimpulan_prosedural": "belum didukung bukti statistik (CI95 persentil memuat 0)"
+    }
+  ],
+  "catatan": [
+    "Bootstrap hanya memodelkan variasi sampel test (n=260; Positif=28), bukan variasi seed training maupun ketidakpastian label.",
+    "IndoBERT_mean3seed adalah rata-rata skor 3 seed terpisah, bukan model ensemble.",
+    "Perbedaan hanya dinyatakan didukung bukti statistik apabila CI95 persentil selisih tidak memuat 0.",
+    "Cohen's Kappa antar-anotator manusia belum selesai (status pending)."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "dibuat_oleh": "notebook/rebuild_baseline_svm_v3.py",
+  "f1_macro_uji": 0.6974602585513701,
+  "f1_tercatat_langkah4": 0.69746,
+  "n_fitur": 10052,
+  "hyperparameter": {
+    "C": 1,
+    "min_df": 1,
+    "ngram_range": [
+      1,
+      2
+    ]
+  },
+  "opsi_preprocess": {
+    "norm": true,
+    "negasi": true,
+    "emoji": false,
+    "stem": true
+  },
+  "sklearn": "1.9.1",
+  "sha256_data_label": "fa2bb73619caa1a97bc48956d611cf1e47f6a8b99880130627a2c789a6183c4e",
+  "sha256_split_ids": "c97111675dc01ebeba17116036c9e079cadeb3fa809641243fd72d45b9f83ebb",
+  "catatan": "Dilatih ulang dari 1040 data latih; tidak memakai label uji. Artefak Langkah 4 tidak diubah."
+}

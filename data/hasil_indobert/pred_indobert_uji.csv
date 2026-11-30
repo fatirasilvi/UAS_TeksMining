@@ -1,0 +1,261 @@
+id,teks,label_aktual,label_prediksi,p_Negatif,p_Netral,p_Positif,confidence,benar,eksperimen,seed
+2,"Konten ini membuka mata qta untuk melihat banyak celah korupsi, kolusi antara pemerintah & pengusaha yg mgkn terjadi dalam pengadaan makan gratis. Rakyat harus kritis mengawasi.",Negatif,Negatif,0.717439,0.1469,0.135661,0.717439,True,E4b,42
+21,Memanggil jiwa jiwa pencari keuntungan yg dipoles sedemikian rupa jadi legal,Negatif,Negatif,0.687551,0.236281,0.076168,0.687551,True,E4b,42
+29,Kalau di Malaysia ada makan percuma di sekolah tapi untuk murid murid yang miskin atau yang kurang mampu tapi tak semua sekolah ada dan ada hagihan susu percuma untuk murid miskin 😅,Netral,Negatif,0.527874,0.301251,0.170874,0.527874,False,E4b,42
+31,"Bisnis dan uang ini, aliha alih soal pemenuhan gizi dan makan gratis anak sekolah, terikat kontrak sesuatu atau lobi2 monopoli dan kepentingan, keterkaitan pengaruh dan kebijakan populis/logis",Negatif,Negatif,0.62686,0.273179,0.099962,0.62686,True,E4b,42
+40,Korup korup korup dari dulu dan hilir. 😂😂😂😂😂,Negatif,Negatif,0.643223,0.287948,0.068829,0.643223,True,E4b,42
+43,"Jadi ingat dulu waktu masih sekolah, kalau waktunya istirahat, hnaya bisa ngiler😅😅😅. Teman2 pada ke kantin beli itu-ini, saya ke perpustakaan😅😅😅. Tapi syukurnya sih saya dikasih isi otak yang lumayan encer😅😅 Sering ditraktir sama teman, sambil ngerjakan tugas pr/contekan.. Kemarin pas paslon ✌️buat program makan gratis, saya langsung setujuh😅😅😅. Mudah2an saja nanti realisasinya lewat katering saja (jangan pabrikan), biar nanti banyak calon pengusaha baru (katering), dan menyerap banyak tenaga kerja. 😅😅😅😅",Netral,Positif,0.171838,0.283728,0.544435,0.544435,False,E4b,42
+49,"Perlu diketahui klo setiap orang selera dan alerginya beda2, tidak bisa dipukul rata, nah pemerintah nanti ada solusi gak biar makanannya gak mubazir dan tujuan meningkatkan gizi bisa tercapai? Klo dari gw sih solusinya: 1. Wajib didata tiap penerima makan siang gratis punya alergi apa, misal alergi susu, dan kacang, nah berarti ketika jadwal pembagian susu dan makanan yg ada kacangnya, dia diberikan pengganti yg gizinya setara tapi bukan susu atau kacang - klo misal blom diketahui alerginya apa, ini jadi PR lagi buat dianalisa 2. Wajib ada yg mengawasi klo makanan itu dimakan dan tidak dibuang Ini baru sebagian aja dari masalah penerimaan makanan, belum yg lain2nya😅",Netral,Positif,0.366235,0.253127,0.380638,0.380638,False,E4b,42
+54,"Turun kan harga BBM dan turun kan harga listrik,itu aja udah sangat membantu masyarakat.",Netral,Negatif,0.674405,0.190573,0.135021,0.674405,False,E4b,42
+67,"Nonton makan siang gratis sambil sahur,, mantab guys!!",Netral,Netral,0.224887,0.705157,0.069956,0.705157,True,E4b,42
+68,Secara nalar aja bansos aja di korupsi sama pejabat apalagi makan gratis ini😅,Negatif,Negatif,0.807357,0.162153,0.03049,0.807357,True,E4b,42
+85,"jarang bahas Indonesia, sekalinya bahas jadi oposisi wkwk",Netral,Negatif,0.510369,0.446785,0.042845,0.510369,False,E4b,42
+87,Nunggu buka puasa sambil nonton bareng ni🔥🔥🔥,Netral,Netral,0.112559,0.851999,0.035442,0.851999,True,E4b,42
+95,yg beruntung bukan umkm atau masyarakat tapi pengusaha pemenang lelang,Negatif,Netral,0.359827,0.520233,0.11994,0.520233,False,E4b,42
+99,Gue sudah terpikirkan masalah ini ketika gw denger program makan siang gratis pertama kali saat itu,Netral,Negatif,0.621033,0.281945,0.097022,0.621033,False,E4b,42
+109,Mas Gibran bilang makan gratis bekerja sama dengan umkm/usaha katering rumahan...secara teknis sudah ada gambaran tinggal pelaksanaannya...,Netral,Netral,0.285734,0.407849,0.306417,0.407849,True,E4b,42
+110,Di USA aja lama banget baru bisa nge cover anak sekolah u makan gratis ..lha Indonesia...dalam 5 tahun u rencana cover 100 % ..... 😂 👍,Negatif,Negatif,0.659857,0.278074,0.062069,0.659857,True,E4b,42
+112,"Menurutku lebih baik Bahan pokok subsidi aja. Seperti yg sudah dijalankan dijakarta Beli Beras, daging sapi, ayam, ikan, susu dan telur dapat dibeli dengan murah diolah dirumah sesuai selera keluarga masing-masing anak juga makan untuk bekal dan disekolah.. jadi pemenuhan gizi gak hanya disekolah tapi dirumah juga sudah makan bergizi.",Negatif,Positif,0.285303,0.27491,0.439787,0.439787,False,E4b,42
+113,"Bukan ke program nya tapi pesimis pelaksanaan nya , gak cuma di pihak pemerintah yg harus di awasi tetapi di pihak sekolah nya juga 😭",Negatif,Negatif,0.463431,0.299177,0.237392,0.463431,True,E4b,42
+115,"sama kayak program kuali salah satu yutuber , dia bawa produk tinggi gula untuk di bagikan.. yang jelas konspirasinya menolong tp ada trik marketing",Negatif,Negatif,0.623682,0.286555,0.089762,0.623682,True,E4b,42
+119,semoga di indonesia yg di untungkan dalam program ini para petani lokal sama para pedagang lokal,Netral,Negatif,0.384114,0.297237,0.318648,0.384114,False,E4b,42
+121,"Skripsi gue dulu tentang perbandingan pendidikan di Finlandia & Indonesia. Di Finland, implementasi makan gtatis di sekolah itu udah dari tahun 1940-an, sudah menjadi program pemerintah. Hasilnya? Yup kita tau lah overall Finland itu negara dengan pendidikan terbaik dengan tingkat stress yang rendah (bandingkan dengan Jepang & Singapura yang tingkat stressnya masih tinggi) Terlalu panjang kalau gw jabarkan. Intinya gizi itu faktor penting buat pendidikan kita. Kecerdasan seseorang itu dipengaruhi faktor eksternal dan internal. Kurikulum pendidikan, fasilitas, akses, dll itu semuanya faktor eksternal. Gizi? Itu faktor internal. LOGISTIC BEFORE LOGIC. Terdengar sepele tapi percaya deh, banyak yang bisa kita lakukan dalam perut yang terisi. Dengan perut kosong? Yaa paling demo doang.",Netral,Positif,0.290191,0.285413,0.424396,0.424396,False,E4b,42
+123,"Dengan konten ini saya bisa ambik untung dengan ambil bisnis restoran buat suplai anak"" yg ada di sekolah",Netral,Negatif,0.415172,0.394423,0.190405,0.415172,False,E4b,42
+126,Sebenarnya hal yg kecil program makan siang gratis bagi siswa.... Negara ini pasti mampu. Asal tidak dikorupsi saja!,Positif,Negatif,0.580585,0.214212,0.205203,0.580585,False,E4b,42
+127,"Menurut gua program halu, yang justru akan memperkeruh ekonomi dan berdampak pada biaya hidup. Mirip yang terjadi di jepang biaya hidup tinggi. Ujung nya tidak hanya masalah ekonomi tapi juga menjadi masalah sosial.",Negatif,Negatif,0.641412,0.19386,0.164728,0.641412,True,E4b,42
+129,"Kata gw sih tiap program Capres itu bakal ada tantangan sendiri, makan siang gratis ada kemungkinan korupsi, begitu juga program BBM gratis + penambahan dana desa menjadi 5M. Jadi kalo dari sisi logisnya tiap program itu bakal memunculkan kemungkinan korupsi, tapi bukan berarti gak bisa karena negara yang hebat itu adalah negara yang bisa melawan tantangan² tersebut dan akhirnya menjadi lebih baik",Netral,Negatif,0.381799,0.328169,0.290032,0.381799,False,E4b,42
+130,Kalau aku yakin sih... Si Wowo bikin makan siang ke anak sekolah karena udah ada oligarki yang siap memborong menu makanan yang akan diberikan. Jadi udah ada pengusaha yang siap meraup untung dengan makan siang ini,Negatif,Negatif,0.423088,0.308915,0.267997,0.423088,True,E4b,42
+137,"aku dari TK sampe SMP selalu ada makan siang dan snack. kalo dari TK sampe SD ortu selalu bayar lumayan mahal. dan tentu aja berkualitas. disekolah itu punya dapur sendiri. tapi lumayan rumit si prosesnya. dan tentu aja BAYAR. terakhir di SMP, lebih tepatnya MTSn mereka mau coba tiru sekolah swasta yg sebelumnya aku masukin. dan yahhh sangat mengecewakan, bayar si tapi kualitasnya jauhhh sekali. dua duanya tetap bayar tapi ada perbedaan jumlah spp yang mempengaruhi kualitas makanan tersebut. menurut pengalaman ku susah kalo mau ngasih makanan GRATIS. yang bayar aja kelihatan sekali perbedaannya. yahh kalo pemerintah mau ,wajib punya dapur sendiri, agar lebih efektif. tapi rumit sekali. perbaiki dulu kualitas pendidikan nya, dari dulu kurikulum doang yg beda, isinya sama aja. guru2 juga underpaid. sekarang malah nambah pr baru. percayalah anak2 lebih nyaman bawa bekal sendiri, dan kadang lebih bergizi. dan masalah sampah sisa makanan dari sekolah dulu juga nggk main2 jumlahnya. banyak makanan yg terbuang, padahal sistemnya makanan itu sudah di packing di kotak makanan, tapi tetap sisa makanannya terlalu banyak. update info dari adikku yg sekolah disana, makanannya sudah sistem prasmanan yg mirip dengan jepang. jadi murid bisa ambil sesuai kemauannya.",Netral,Positif,0.237106,0.296817,0.466077,0.466077,False,E4b,42
+143,"Kalau menurutku, kondisi di Indonesia beda jauh dengan yang ada di Amerika Serikat. 1. Indonesia negara kepulauan yang banyak ragam budaya kuliner sehat dan bergizi tinggi di tiap-tiap daerah 2. Kebijakan dan prosedur program bisa berkolaborasi antara pemerintah dengan UMKM yang ada di tiap-tiap daerah 3. Sumber daya pangan yang sangat beragam Kendala yang akan dihadapi 1. Setiap daerah tidak selalu ada/menghasilkan komposisi bahan makaknan yang lengkap dalam menu makanan 2. Standarisasi gizi yang berbeda tiap daerah sangat mungkin terjadi 3. Bila tidak diawasi dengan ketat maka potensi korupsi sangat tinggi",Negatif,Positif,0.369421,0.250268,0.380311,0.380311,False,E4b,42
+150,"Yg jls tuh'org sll ign mmbri yg terbaek,cuma hati yg laen berprasangka gk baek,ini mang wkt tuhan nganurahkan yg baek²😊",Netral,Negatif,0.575603,0.345348,0.079049,0.575603,False,E4b,42
+159,Memang tidak beracun😊😊😊,Netral,Negatif,0.437293,0.325763,0.236944,0.437293,False,E4b,42
+160,Rikques nasi udug telur ayam sama apel semoga di baca ☺️👍,Netral,Netral,0.136153,0.818853,0.044994,0.818853,True,E4b,42
+166,wahh enak bgt mbg nya lezat dan juga yummy lagi😊😊😊😊,Positif,Positif,0.073896,0.144342,0.781761,0.781761,True,E4b,42
+171,Aku suka sama mbg paling enak sih mbg kalian pernah gah makana mbg dih sekolah,Positif,Positif,0.028085,0.0836,0.888315,0.888315,True,E4b,42
+176,"Ending lagunya ""Makanan sehat..... Campuracun""😂😂",Negatif,Negatif,0.773203,0.185658,0.041139,0.773203,True,E4b,42
+180,🎉 mbg mbg mbg aku suka mbg loh🎉🎉🎉🎉🎉🎉❤❤🤭🤭💜💜,Positif,Positif,0.016053,0.069018,0.914929,0.914929,True,E4b,42
+187,"Menu nya MBG enak banget, saking enak nya saya kalo boleh minta nambah dong, emang top deh program nya pak prabowo. Maju terossss",Positif,Positif,0.108207,0.287674,0.604119,0.604119,True,E4b,42
+190,Salfok sama mbg❌ Salfok sama nasi ungu✅ Nasinya ungu jir,Netral,Netral,0.049855,0.901134,0.04901,0.901134,True,E4b,42
+192,mantap sama kaya di sini menu ny variasi yg di waskita,Positif,Netral,0.141939,0.623216,0.234845,0.623216,False,E4b,42
+193,Enaknyah dapet makanan Bergizi terus kayak aku😅😅😅😂❤😊,Positif,Netral,0.277163,0.518569,0.204268,0.518569,False,E4b,42
+200,Anak sekarang enak menu bisa makan telur Dulu waktu kecil aku telur 1 digi jdi 3,Netral,Netral,0.273327,0.511047,0.215626,0.511047,True,E4b,42
+202,Sehat dari Hongkong... Masih mending dirumah sya beli nasi 5 ribuan lauknya enak enak,Netral,Negatif,0.481808,0.282343,0.235849,0.481808,False,E4b,42
+205,Klo mbg 3 x sehari baru namanya mensejahterakan masyarakat😎,Negatif,Negatif,0.427561,0.267397,0.305042,0.427561,True,E4b,42
+206,Mau kayak gitu tapi tempatnya di SDN 2 Srengseng ya,Netral,Netral,0.121448,0.842968,0.035584,0.842968,True,E4b,42
+209,Murid nya pada bekal biyar sekolah tambah semangat🙏😊🍱,Netral,Netral,0.278906,0.414214,0.30688,0.414214,True,E4b,42
+213,Banggg aku mau mbg 05 pondok pinang mbg nya Cimory bites dan stoberi gede doangg😊,Netral,Netral,0.044277,0.76965,0.186073,0.76965,True,E4b,42
+216,Wkwkw susah saya jelasin nya 😅 biar netijen ygvmenjelaskan wkwkw,Netral,Netral,0.300659,0.601445,0.097896,0.601445,True,E4b,42
+220,Menu nya yg kreatif jd anak suka,Positif,Positif,0.180197,0.401447,0.418357,0.418357,True,E4b,42
+221,kak aku dati sdn jombang o4 mau menu mie ayam dong❤❤,Netral,Netral,0.044902,0.89662,0.058478,0.89662,True,E4b,42
+226,Sehat si sehat ya MBG mah tapi aku hampir di bawa ke rumah sakit banyak di sekolah aku keracunan,Negatif,Negatif,0.673873,0.213511,0.112616,0.673873,True,E4b,42
+227,Di tempatku mah kadang untuk buahnya se uprit🤣,Negatif,Negatif,0.566442,0.358124,0.075434,0.566442,True,E4b,42
+229,"Mantap... Kalau buah naga walaupun di potong tidak akan basi, kalau semangka di belah suka basi",Netral,Negatif,0.725231,0.222896,0.051873,0.725231,False,E4b,42
+232,Kalo iklan pasti sangat bagus,Negatif,Positif,0.12027,0.413479,0.466251,0.466251,False,E4b,42
+244,Rikuest mbg susu roti paaty smg sd al irsyad,Netral,Netral,0.068176,0.822079,0.109746,0.822079,True,E4b,42
+249,We emang nasi warna ungu ya wkwkw😂,Netral,Netral,0.104054,0.853337,0.04261,0.853337,True,E4b,42
+250,Aku mau mbg nya ayam neden dan burger❤❤❤,Netral,Netral,0.057525,0.836697,0.105778,0.836697,True,E4b,42
+254,Nyata di lapangan isi belatung 😂,Negatif,Netral,0.47524,0.479904,0.044856,0.479904,False,E4b,42
+255,Aku pengen MBG nya BURGER🍔,Netral,Netral,0.034709,0.801632,0.163659,0.801632,True,E4b,42
+261,Tulisan menu ayam semur.. di buka telur ayam semur kwkwkw,Negatif,Netral,0.391202,0.574782,0.034016,0.574782,False,E4b,42
+266,Kak itu nasi apa kok warna ungu,Netral,Netral,0.077432,0.874559,0.048008,0.874559,True,E4b,42
+268,Kemarin aku dapet tambahan bekung gratis,Negatif,Netral,0.179715,0.75566,0.064625,0.75566,False,E4b,42
+269,"""Makanan sehat campur racun""",Negatif,Negatif,0.854062,0.105601,0.040337,0.854062,True,E4b,42
+270,Kok nasi nya bisa warna ungu😮,Netral,Netral,0.18781,0.766008,0.046182,0.766008,True,E4b,42
+305,"Yang dibutuhkan bukan sekadar suara keras, tapi pemikiran yang jernih. MBG adalah proses, bukan hasil instan. Itu cara kita jaga Indonesia.",Positif,Positif,0.404672,0.178218,0.41711,0.41711,True,E4b,42
+307,kepikiran pas sampe sekolah udah ilang bentuk nya *kepikiran ya*,Netral,Netral,0.43627,0.514806,0.048924,0.514806,True,E4b,42
+313,Ini kayak di hp mama aku tau aku lg puasa nih haus bnget sumpah kalian lapar atau haus mbg itu ada racunya tau kalian udah dapet mbg kalau aku di sekolahnya blom ada sedih banget😢,Negatif,Negatif,0.481541,0.348262,0.170196,0.481541,True,E4b,42
+316,😂😂😂😂😅 gimana rasanya belum pernah coba,Netral,Netral,0.084736,0.740632,0.174632,0.740632,True,E4b,42
+334,"Smg bukan saat pas diposting aja makanannya dibikin seperti ini..karena kenyataannya ditempat kami Ndak seperti ini, berarti kalau benar ahli gizi asli lulusan ahli gizi🙏",Negatif,Negatif,0.660157,0.181272,0.158572,0.660157,True,E4b,42
+341,"Terimakasih MBG, Istri jadi tidak repot menyiapkan dan memasak lagi untuk Anak di Sekolah 😊",Positif,Positif,0.207135,0.153442,0.639424,0.639424,True,E4b,42
+345,MBG Makanan Beracun Geratis,Negatif,Negatif,0.819636,0.128778,0.051585,0.819636,True,E4b,42
+350,Lucu banget cetak kn nasi x anak2 pasti suka,Netral,Netral,0.168375,0.705087,0.126539,0.705087,True,E4b,42
+369,MBG suka. sekali,Positif,Positif,0.031812,0.166762,0.801426,0.801426,True,E4b,42
+376,bikin lagu MBG versi part 2,Netral,Netral,0.069937,0.884219,0.045843,0.884219,True,E4b,42
+388,❤ sayang. Makan,Netral,Netral,0.185094,0.716633,0.098273,0.716633,True,E4b,42
+391,Mbg mbg makan bergizi geeratiS👉,Netral,Positif,0.194375,0.239772,0.565852,0.565852,False,E4b,42
+405,mbg is got ❤❤❤❤❤😊😊😊😊😂,Netral,Netral,0.148509,0.760248,0.091243,0.760248,True,E4b,42
+406,Judul lagunya apa ini? nyari d wa kok gak ada🤭🤗,Netral,Netral,0.165311,0.805684,0.029005,0.805684,True,E4b,42
+409,Mau mBG Anak-anak SMP negeri 248 jakarta barat mau MBG ka,Netral,Netral,0.066466,0.845267,0.088268,0.845267,True,E4b,42
+414,vidio❌ mbg=mas bahlil ganteng buah apa yang paling manis buahhlill makin ganteng aja my litty bolu ketan✅,Netral,Netral,0.241173,0.677088,0.08174,0.677088,True,E4b,42
+416,Alhamdulillah mbg sangat membantu,Positif,Positif,0.035869,0.121011,0.843119,0.843119,True,E4b,42
+424,Ternyata makanan MBG sama sajian tempat makanannya kaya di lapas,Negatif,Negatif,0.669848,0.251775,0.078378,0.669848,True,E4b,42
+426,AKU PENGEN KALO NGGA PUASA LAGI BER GER DO MASA TAMPE KERIYUK,Netral,Netral,0.235988,0.682854,0.081158,0.682854,True,E4b,42
+429,yang terakhir itu lagu nya CAMPUR RACUN kah lirik nya,Negatif,Negatif,0.535021,0.423236,0.041743,0.535021,True,E4b,42
+442,Contoh anak anak cerdas,Negatif,Netral,0.428429,0.512762,0.058808,0.512762,False,E4b,42
+443,ketulusan hati nurani anak anak murid perlu didengarkan 😊,Negatif,Netral,0.380704,0.442812,0.176483,0.442812,False,E4b,42
+450,Makanan beracum makanan Koruptor,Negatif,Negatif,0.753273,0.202148,0.04458,0.753273,True,E4b,42
+454,DPR harusnya malu sama anak SD yg pola pikirnya lebih cerdas,Negatif,Negatif,0.838226,0.115172,0.046602,0.838226,True,E4b,42
+459,"Terharu melihat reaksi spontan mereka....., koq bisa y mrk tahu yang terbaik buat mereka?",Negatif,Negatif,0.757429,0.167465,0.075106,0.757429,True,E4b,42
+477,😮😮😮😮luar biasa anak juga tau mana yg baik dan yg tak baik,Netral,Negatif,0.448411,0.325839,0.22575,0.448411,False,E4b,42
+479,Rakyat lebih peduli sesamanya sedangkan penguasa ga peduli rakyatnya mereka hanya peduli keuntungan pribadi & golongannya,Negatif,Negatif,0.732605,0.197636,0.069759,0.732605,True,E4b,42
+480,Kader Gerindra pasti kecewa dengan video ini,Negatif,Negatif,0.553321,0.374945,0.071734,0.553321,True,E4b,42
+481,Berasa lepas dari beban dan penyiksaan,Negatif,Negatif,0.644129,0.285482,0.070389,0.644129,True,E4b,42
+482,"kasian siswa2 konoha, setiap hari sebelum makan MBG mereka sudah ketakutan sambil berpikir ""hari ini gua bakal keracunan gak ya? gua bakal selamat gak ya?"" 😂😂😂",Negatif,Negatif,0.779372,0.164005,0.056623,0.779372,True,E4b,42
+483,Makasih buk SDH liatkan partisipasi adek2nya di sekolahan 🙏. MBG antagonis rupanya.,Negatif,Netral,0.229386,0.477528,0.293085,0.477528,False,E4b,42
+486,Anak-anak SD yang cerdas & pintar.,Netral,Negatif,0.679895,0.271237,0.048868,0.679895,False,E4b,42
+495,Anak2 spt terbebas dari was2 keracunan....,Negatif,Negatif,0.87254,0.066078,0.061382,0.87254,True,E4b,42
+499,mereka senang karena terhindar dari potensi keracunan...,Negatif,Negatif,0.577579,0.139415,0.283006,0.577579,True,E4b,42
+500,Busyeet! 😳 Anak SD aja tahu akan kesulitan kakaknya untuk kuliah ! 👍👍,Netral,Negatif,0.576865,0.262005,0.161131,0.576865,False,E4b,42
+506,Anak anak yg jujur,Netral,Netral,0.345704,0.507808,0.146488,0.507808,True,E4b,42
+520,Mereka takut keracunan,Negatif,Negatif,0.708197,0.224894,0.06691,0.708197,True,E4b,42
+523,Ini semua anak anak orang kaya dn orang tuanya sukses semua,Negatif,Netral,0.408348,0.414171,0.177482,0.414171,False,E4b,42
+528,"bagaimana pun MBG PROGRAM mulia 🙏🙋‍♀️ Hanya saja di politisasi oleh simpatisan kalah pilpres yg ingin lakukan SABOTASE program mulia baik presiden PRABOWO... Tetap lanjutkan MBG, evaluasi, dan jika TERBUKTI ada sabotase maka perlu pidanakan",Positif,Negatif,0.415881,0.299758,0.28436,0.415881,False,E4b,42
+542,Sehat2 ya bu guru dan siswa siswinya😢,Netral,Netral,0.119482,0.440259,0.440259,0.440259,True,E4b,42
+551,"Wo itu lihat, dengar suara jujur anak2 SD, jangan hanya terima laporan",Negatif,Negatif,0.667744,0.289234,0.043022,0.667744,True,E4b,42
+564,Anak² gembira dg fitrahnya ... Pejabat korupsi menggagalkan sebagian dr mereka untuk meraih cita²,Negatif,Negatif,0.552133,0.307308,0.140559,0.552133,True,E4b,42
+567,Dikasih makan lho ini 😂 Saluuut buat bocil2 hebat ini,Netral,Netral,0.315363,0.508832,0.175805,0.508832,True,E4b,42
+571,Mereka tau melukai banyak seorang siswa dan siswi,Negatif,Negatif,0.507056,0.438606,0.054338,0.507056,True,E4b,42
+577,Spill dong MBG kalian apa tulis dikomen yaa 🤩,Netral,Netral,0.060875,0.779855,0.159271,0.779855,True,E4b,42
+579,Burger mah tinggal beli,Netral,Netral,0.246753,0.720306,0.032941,0.720306,True,E4b,42
+585,di sekolah negri ada mbg ya? di swasta bekal masing masingg,Netral,Netral,0.377797,0.490101,0.132102,0.490101,True,E4b,42
+587,Waduuuh … knp makanan ngak berani jelaskan tanya ahli gizi dech.😇,Negatif,Negatif,0.722648,0.225966,0.051386,0.722648,True,E4b,42
+588,Jadi tahu singkatan MBG yaitu makan burger gratis😭,Negatif,Netral,0.356827,0.554828,0.088345,0.554828,False,E4b,42
+594,Aku juga dapat MBG aku dari sekolah SD mapan 😊,Netral,Netral,0.064075,0.543611,0.392314,0.543611,True,E4b,42
+599,Kalau di aku baru sampe semarang di kendal belom😢😅,Netral,Netral,0.137022,0.815026,0.047953,0.815026,True,E4b,42
+600,Aku gak dapet mbg Miss 😢,Netral,Netral,0.052763,0.849477,0.09776,0.849477,True,E4b,42
+603,Aku juga pernah dapet makan MBG burger tapi pas hari maulid nabi,Netral,Netral,0.251433,0.69355,0.055017,0.69355,True,E4b,42
+604,Di sekolah aku juga ketring setiap hari Jum'at selalu burger atau ayam KFC 😊,Netral,Netral,0.25823,0.662561,0.079209,0.662561,True,E4b,42
+608,Mas Bahlil ganteng Buah apa yang paling manis buah lil tambah Ganteng aja,Netral,Netral,0.14009,0.688874,0.171035,0.688874,True,E4b,42
+610,Kapan aku di kasih makan gratis😭😭,Netral,Netral,0.179355,0.768786,0.051859,0.768786,True,E4b,42
+619,Mbg ku juga burger pas hari jum'at,Netral,Netral,0.287495,0.666816,0.045689,0.666816,True,E4b,42
+624,aku pengen kaya gitu nnti lah aku mau tulis di kertas terus aku masukin ke mbgnya semoga dapet juga ya😂😂,Netral,Netral,0.034758,0.636908,0.328333,0.636908,True,E4b,42
+628,Cukup membantu di daerah papua disana kebnyakan mkn nasi satu x sehari,Positif,Negatif,0.582514,0.221246,0.19624,0.582514,False,E4b,42
+636,Keknya ampe tahun 3000 sekolahku ga bakaln dapet🥹🥹🥹🥹,Negatif,Netral,0.401639,0.558438,0.039923,0.558438,False,E4b,42
+641,Kita yg pernah suruh request TPI GK di kabulin,Negatif,Netral,0.355233,0.605452,0.039315,0.605452,False,E4b,42
+646,Kalo aku setiap hari jum'at enak banget loh tapi beda beda 😊😊,Netral,Netral,0.297301,0.523758,0.178941,0.523758,True,E4b,42
+649,Aku juga pas itu dapat burger enak banget 🎉❤,Netral,Netral,0.079583,0.760984,0.159433,0.760984,True,E4b,42
+660,Mbg tadi aku isi nya tahu syur nasi ayam dan jeruk enak bgt😊😊❤,Netral,Netral,0.15113,0.454951,0.393919,0.454951,True,E4b,42
+664,Ihh enak bgt aku makanan nya gaenak,Negatif,Netral,0.186824,0.480696,0.332481,0.480696,False,E4b,42
+670,Walah junk food… dimana sehatnya nih…,Negatif,Negatif,0.627447,0.29286,0.079693,0.627447,True,E4b,42
+674,Spiil dong besok aku makan mbg nya burger ya Allah❤❤❤❤😂❤❤,Netral,Netral,0.068239,0.832545,0.099215,0.832545,True,E4b,42
+687,"Mbg hentikan. Sekolahperguruan tinggi gratidkan Pln gratis, bpjs gratiskan.",Negatif,Negatif,0.597108,0.29568,0.107212,0.597108,True,E4b,42
+689,Setiap di sekolah ku kalau hari Jumat MBG nya burger,Netral,Netral,0.38514,0.556286,0.058575,0.556286,True,E4b,42
+694,"Di tempat kami telur muluk,lengkeng dua buah",Netral,Netral,0.194289,0.761146,0.044564,0.761146,True,E4b,42
+695,Knpa blm sampe Papua Manokwari sp 7 pak,Netral,Netral,0.227695,0.695382,0.076923,0.695382,True,E4b,42
+698,Enak bgt dapet burger 😅 Aku aj dar MBGny sederhana doang g ad yg mahal mahal kek burger😢,Negatif,Netral,0.220206,0.681726,0.098068,0.681726,False,E4b,42
+702,Awas takut keracuan MBG,Negatif,Negatif,0.692744,0.22004,0.087217,0.692744,True,E4b,42
+703,Enak banget udah dikasih di sekolah aku belum,Netral,Netral,0.068011,0.715641,0.216348,0.715641,True,E4b,42
+704,Mbg meringankan ibu rumah tangga di indo,Positif,Negatif,0.448682,0.362468,0.188851,0.448682,False,E4b,42
+708,Kami belum ke bagian dari 2025-2026 😢😢😢😢😢,Negatif,Netral,0.272073,0.594843,0.133084,0.594843,False,E4b,42
+711,enak ya dikasih MBG sedangkan gua belum dikasih,Netral,Netral,0.133363,0.479322,0.387315,0.479322,True,E4b,42
+715,Mantapp.. Sehat-sehat ya Nakk..😃,Positif,Positif,0.258629,0.321652,0.419719,0.419719,True,E4b,42
+717,pakk sini belum dapett sampe udahh naikk kelass,Netral,Netral,0.140953,0.793113,0.065934,0.793113,True,E4b,42
+721,Ayam tiramisu sama burger sama rendang sama nasi goreng sama nasi kuning sama ayam sama ikan dorayaki sama ayam crispy,Netral,Netral,0.131284,0.835736,0.03298,0.835736,True,E4b,42
+738,"Semoga kedepannya MBG semakin baik, Benar bergizi, dan tidak dikorupsi.",Positif,Positif,0.22047,0.128455,0.651075,0.651075,True,E4b,42
+742,KDM tlg bantu mendingan batalkan saja mbg Kalo pak presiden dan wapresnya..emang bagus niatnya tapi yang mengelolanya tidak serius malah biyaya besar yang untung yang ngatur nya Tlg pak kdm,Negatif,Positif,0.25981,0.324209,0.415981,0.415981,False,E4b,42
+757,Alhamdulillah MBG skolah anak sy selalu baik baik saja ga ada racun ato belatung,Positif,Positif,0.184326,0.117824,0.69785,0.69785,True,E4b,42
+759,"Ya allah lagu buat sumutra utara ku/provins ku bikin mewek saya yg lagi ada di perantauan ini,, Semoga allah melindungi sumatra utara kedepannya memabaik amin,",Netral,Netral,0.21269,0.512589,0.274721,0.512589,True,E4b,42
+760,Subhanallah Sungguh Indah Untuk Mendengarkan X Mantab N Keren 👍👍♥️♥️💛💛💚💚🩵🩵💙💙🧡🧡💜💜,Netral,Netral,0.066993,0.573666,0.359342,0.573666,True,E4b,42
+767,Seakn suci in musik,Netral,Netral,0.173197,0.761781,0.065022,0.761781,True,E4b,42
+773,"😢😢😢 ,... so jdi ikut sedih bgi rakyat yg blum paket MBG nya tdak sesuai ,...",Negatif,Negatif,0.79011,0.136899,0.072991,0.79011,True,E4b,42
+774,"MasyaAllah.... bagus bgt lagunya, ini mewakili perasaan rakyat",Netral,Netral,0.368367,0.515438,0.116195,0.515438,True,E4b,42
+778,"Entah sampai kapan indonesia akan seperti ini,merdeka dari penjajah dari negri lain tapi tertindas oleh penguasa negri sendiri.Berontak hanya mimpi bagi kaum kelas bawah,kita dipaksa akan keputusan yang tak berpihak,mau ngga mau kita harus terima,suka atau tidak tetap harus kita telan.Berharap banget negri ini jadi negri yang amanah untuk rakyat.",Negatif,Negatif,0.39897,0.243439,0.357591,0.39897,True,E4b,42
+779,"Alhamdulillah anakku baik baik saja, sehat saja, dan Alhamdulillah aku juga jdi ringan gak harus masak buat bekal",Positif,Positif,0.178066,0.228306,0.593628,0.593628,True,E4b,42
+781,MBG hrs dihentikan.ganti saja pendidikan gratis.kalau mau maju rakyat jgn terlena makan 2 saja.tdk akan maju.,Negatif,Negatif,0.764388,0.141053,0.09456,0.764388,True,E4b,42
+784,"hentikan MBG kasih langsung aja uangnya k orang tua biar yang ngatur mereka, ini peluang korupsi",Negatif,Negatif,0.66835,0.266501,0.06515,0.66835,True,E4b,42
+799,Bongkar tuntas mantap,Netral,Netral,0.127297,0.795945,0.076758,0.795945,True,E4b,42
+800,Terus semangat jangan takut rakyat indonesia❤,Netral,Netral,0.361824,0.4655,0.172675,0.4655,True,E4b,42
+801,ini kah cara utk jatuh preseden kita tercinta...wahai org tidak senang dgn bapak preseden kami jangan jatuhkan martabat preseden kami...rakyat indonesia cinta bapak preseden Prabowo hidup indonesia.,Negatif,Negatif,0.445909,0.27877,0.275321,0.445909,True,E4b,42
+804,Keren banget lagunya aku suka banget aku jadi pengen nangis,Netral,Netral,0.033153,0.735647,0.231199,0.735647,True,E4b,42
+805,I love this song 👍from 🇹🇭,Netral,Netral,0.043191,0.855735,0.101074,0.855735,True,E4b,42
+815,"Kasian , aku lihat nasib Garuda aku...sekarang telah patah sayap , udah tak ada semangat lagi dan hancur lebur .....siapa ini yg bertanggung jawab....( WAHAI OKNUM ) Tega sekali engkau ......!!!!",Negatif,Negatif,0.575159,0.351073,0.073769,0.575159,True,E4b,42
+825,"Sy pngen lagu ini diputar di gedung DPR,pas semua anggota DPR pada rapat,,biar semua anggotanya pada dengar jeritan rakyat",Negatif,Negatif,0.491195,0.418606,0.090199,0.491195,True,E4b,42
+833,Suaranya bagus atau enak banget,Netral,Netral,0.08268,0.502533,0.414788,0.502533,True,E4b,42
+840,Banyakan lagi terus kirim ke prabowo kak,Netral,Netral,0.085831,0.853424,0.060745,0.853424,True,E4b,42
+841,Asalamuaikum bagus bos ❤❤❤❤❤❤❤,Netral,Positif,0.034112,0.371782,0.594106,0.594106,False,E4b,42
+844,Keren banget Lagunya,Netral,Netral,0.032319,0.887262,0.08042,0.887262,True,E4b,42
+849,Yang kenyang dan yg bergizi.ksntong para pejabat.,Negatif,Negatif,0.639889,0.247604,0.112507,0.639889,True,E4b,42
+858,Masallah Lagunya kerennnnnn,Netral,Netral,0.039886,0.847826,0.112288,0.847826,True,E4b,42
+860,"Anak gw udah gw bilang kalo dapet MBG jangan pernah di makan, langsung buang aja.. Sampe sekarang alhamdulillah sehat2 aja, dari dulu sblm sih wowo jdi presiden juga orang tua masih bisa ngasih anak2 nya makan, tanggung jawab orang tua",Negatif,Positif,0.249993,0.211649,0.538358,0.538358,False,E4b,42
+868,Tak pernah mengecewakan ayah ibu kota🌇 kabupaten bandung barat 😢💔,Netral,Netral,0.208758,0.605058,0.186184,0.605058,True,E4b,42
+870,Aku suka mbg❤😢,Positif,Positif,0.015015,0.081082,0.903902,0.903902,True,E4b,42
+872,Kak aku jadi nangis beneran pas pak mbgnya pas tidur tetap membikin mbg jadi aku nangis 😭😭😭😭😭😭,Netral,Netral,0.296827,0.557465,0.145708,0.557465,True,E4b,42
+878,Yaallah mbg kan kalau gak mau makan kanbisa bawak pulanga tapi enak mbg 😢😢😢😊😊😊,Positif,Positif,0.117291,0.197783,0.684926,0.684926,True,E4b,42
+880,Ini aku sedang MBG itu enak dan terimakasih makanannya semangat dan juga semangat ya kak ngontennya😊😊,Positif,Positif,0.037419,0.188645,0.773935,0.773935,True,E4b,42
+883,Ihhhh tadi aku juga dapat mbg tadi ayam semangka tempe sana pakcoy,Netral,Netral,0.116494,0.810213,0.073293,0.810213,True,E4b,42
+885,😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢 MBG aku,Netral,Positif,0.038216,0.355748,0.606035,0.606035,False,E4b,42
+886,yah Allah' 😢😢,Netral,Netral,0.097348,0.752542,0.15011,0.752542,True,E4b,42
+889,Ya benar itu 😭😭😭😭😭😭😭😭😭😭😭🩷🩷🩷🩷🩷🩷,Netral,Netral,0.210575,0.513035,0.27639,0.513035,True,E4b,42
+897,jadi Ter. harum😢😢😢😢😢😊😊😊😊😊😊❤❤❤❤❤❤😢😢😢😢🥺🥺🥺🥺😭😭😭😭😭😭😭🥹🥹🥹🥹🥹🫰😇,Netral,Netral,0.303438,0.479009,0.217553,0.479009,True,E4b,42
+901,Aku sangat suka MBG.🥺☺️,Positif,Positif,0.02875,0.090723,0.880526,0.880526,True,E4b,42
+907,Kasiyan Lo orang mbg🥺,Netral,Netral,0.118369,0.743379,0.138252,0.743379,True,E4b,42
+911,Bersyukur mendapatkan mbg,Positif,Positif,0.037736,0.104231,0.858033,0.858033,True,E4b,42
+929,Kasihan banget pegawai MBG kasih llike dan suskraibe teman te😮😮😮😮😢😢😢❤❤,Netral,Netral,0.453471,0.47315,0.073379,0.47315,True,E4b,42
+930,padahal petugas MBG suda kerja tapi nggak mau makan tidak bersyukur banget😢😢😢😢😢😢😭😭😭😭😭😭😭😭😭😭😭😭😭😭😭😭♥️♥️♥️♥️♥️♥️♥️♥️♥️♥️♥️♥️,Netral,Negatif,0.548655,0.336452,0.114892,0.548655,False,E4b,42
+945,Thanks you 😊😊😊😊❤❤❤❤❤❤,Netral,Positif,0.047482,0.406989,0.545529,0.545529,False,E4b,42
+950,❤️ kasii😂han yaaass😢😂😂😂,Netral,Netral,0.077778,0.851852,0.07037,0.851852,True,E4b,42
+954,😢😭😢😭😢♥️♥️♥️♥️😔😔😔😔 Kasihan ya pegawainya belum makan dari pada anak anak yang ada di semua sekolah 😢😭😢😭😢♥️♥️♥️😭sampai mereka tertidur,Netral,Negatif,0.530366,0.37765,0.091984,0.530366,False,E4b,42
+957,Mama aku kerja di MBG 😅,Netral,Netral,0.058481,0.692889,0.24863,0.692889,True,E4b,42
+960,❤😢 masih enak ko hsngat lagi kok😊,Netral,Positif,0.164036,0.382048,0.453915,0.453915,False,E4b,42
+977,Kalau di sekolah aku mah malah di masukin ke kotak makan loh 😊,Netral,Negatif,0.520297,0.447212,0.032491,0.520297,False,E4b,42
+980,"Di Sekolah anak ku area Balikpapan blm ada ,",Netral,Netral,0.3411,0.626767,0.032133,0.626767,True,E4b,42
+986,Aku tadi dapat mie ayam di SD negeri 2 Sudagaran,Netral,Netral,0.06303,0.897498,0.039472,0.897498,True,E4b,42
+992,Sekolah han anakku mah udh day 1 bulan 😊😊,Netral,Netral,0.230384,0.73198,0.037637,0.73198,True,E4b,42
+1004,Kami Uda dapet tapi dapet mentari pagi😭😭belum dapat mkn sehatt😭😭😭🥹😭,Negatif,Negatif,0.484228,0.474862,0.04091,0.484228,True,E4b,42
+1009,Aku pertama sekolah langsung dapat MBG ❤❤❤❤❤❤❤❤❤❤❤,Positif,Netral,0.054686,0.71474,0.230574,0.71474,False,E4b,42
+1015,Semua temanku gk suka cuman sayur nya doang😅,Negatif,Negatif,0.577341,0.357693,0.064966,0.577341,True,E4b,42
+1016,Aku juga dapat makan siang gratis 😊😊😊,Positif,Netral,0.094044,0.763944,0.142011,0.763944,False,E4b,42
+1019,Aku tadi MBGnya,Netral,Netral,0.042881,0.817442,0.139677,0.817442,True,E4b,42
+1023,Aku belum anjir❤❤❤,Netral,Netral,0.038887,0.906939,0.054174,0.906939,True,E4b,42
+1028,klo di sekolah ku gk ada MBG 😊,Netral,Netral,0.247385,0.64253,0.110085,0.64253,True,E4b,42
+1030,itukan racun makanan mbg,Negatif,Negatif,0.688101,0.217076,0.094822,0.688101,True,E4b,42
+1034,DI SDN WONODADI 02 belom,Netral,Netral,0.072555,0.853783,0.073662,0.853783,True,E4b,42
+1038,Kalo aku belo dapet soal nya di depok pondok cina,Netral,Netral,0.069403,0.833201,0.097397,0.833201,True,E4b,42
+1043,Ada yg racunan kelas 3,Negatif,Negatif,0.635271,0.327169,0.03756,0.635271,True,E4b,42
+1045,Aku udah makan gratis 😊 sampai jelo Jumat,Positif,Netral,0.154316,0.719148,0.126535,0.719148,False,E4b,42
+1050,Aku belom njirr😅,Netral,Netral,0.039398,0.910822,0.04978,0.910822,True,E4b,42
+1052,loh ko min 1 pandeglang mana makan grati nya,Netral,Netral,0.407232,0.552289,0.040479,0.552289,True,E4b,42
+1057,Idih aku udabiasa makan mbg,Netral,Positif,0.082141,0.271773,0.646086,0.646086,False,E4b,42
+1059,Aku bukan mbg aku mah ketering sih hihi😅,Netral,Netral,0.091861,0.717624,0.190514,0.717624,True,E4b,42
+1063,ubur ubur ikan lele kami sudah dapet leh,Netral,Netral,0.159173,0.763786,0.077041,0.763786,True,E4b,42
+1078,Aku belum mbg nya😢,Netral,Netral,0.036394,0.829951,0.133654,0.829951,True,E4b,42
+1085,Aku yg mi bilek:),Netral,Netral,0.285338,0.665053,0.049609,0.665053,True,E4b,42
+1086,aku belom dapat makan gratis 😢😢,Netral,Netral,0.093621,0.866407,0.039972,0.866407,True,E4b,42
+1088,aku dapat pak,Netral,Netral,0.027167,0.728558,0.244275,0.728558,True,E4b,42
+1089,di tempat ku makan ayam. sama setik,Netral,Netral,0.198694,0.727592,0.073714,0.727592,True,E4b,42
+1091,Aku udah dapet makan gratis😊😊😊,Netral,Netral,0.061683,0.855677,0.08264,0.855677,True,E4b,42
+1093,aku belum dari sdn 1 bckr alamat purwokerto,Netral,Netral,0.038048,0.897828,0.064124,0.897828,True,E4b,42
+1097,Di SD ku malah belum dapat MBG,Netral,Netral,0.170115,0.684458,0.145427,0.684458,True,E4b,42
+1099,Aku juga belum😢,Netral,Netral,0.045965,0.861815,0.09222,0.861815,True,E4b,42
+1105,Aku dari bulan januari mbg nya 😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊,Netral,Netral,0.180337,0.603222,0.216442,0.603222,True,E4b,42
+1108,Aku dapet nya besok 😅😊,Netral,Netral,0.058894,0.876927,0.064179,0.876927,True,E4b,42
+1115,Salfok sama mbh❌ Salfok sama anak yang turun pakek Pembatas tangga✅,Netral,Netral,0.10356,0.8771,0.01934,0.8771,True,E4b,42
+1123,Hati hati buat phak sekolah.. cek dulu ke Amnan..kesehatan lbih pentin,Negatif,Negatif,0.660874,0.157125,0.182001,0.660874,True,E4b,42
+1126,Ih pengen sekolah di situu😭😭 (tapi kekurangan nya kalo gempa) 💀☠️,Netral,Negatif,0.629653,0.317848,0.052499,0.629653,False,E4b,42
+1128,2thn? Muncul nya aja baru beberapa bulan😂,Netral,Negatif,0.673632,0.296596,0.029771,0.673632,False,E4b,42
+1130,Aku salfok sama anak yang turun dari tangga tapi sambil meluncur di pager bates nya😂😂😂,Netral,Netral,0.111673,0.859811,0.028516,0.859811,True,E4b,42
+1133,Kapan ya dapet mbg😅,Netral,Netral,0.05843,0.821312,0.120258,0.821312,True,E4b,42
+1137,MBG harusnya diberikan kepada siswa yg membutuhkan....yg menolak gak usah diberi,Negatif,Negatif,0.566418,0.332573,0.101009,0.566418,True,E4b,42
+1150,Jangan senang dulu cil nanti kalo udah bosen pasti ngerasain,Negatif,Netral,0.215006,0.675338,0.109655,0.675338,False,E4b,42
+1153,Salfok. Sama ank yang berosotan di tangga 😊,Netral,Netral,0.17202,0.804987,0.022992,0.804987,True,E4b,42
+1154,Aku salfok sekolah ya di pinggir pantai,Netral,Netral,0.03094,0.937937,0.031122,0.937937,True,E4b,42
+1156,Sama belum dapat mbg😢,Netral,Netral,0.052688,0.838794,0.108518,0.838794,True,E4b,42
+1159,belum keracunan gpp... saya harap antusias gini tolong MBG dan SPPG yang bener mengolah dan tidak mengecewakan... liat begitu bahagianya mereka,Positif,Positif,0.214043,0.241243,0.544713,0.544713,True,E4b,42
+1162,Salfok sama mbg❌ Salfok sama pemandangan nya ama siswa yang meluncur di dinding tangga✅,Netral,Netral,0.092068,0.884676,0.023256,0.884676,True,E4b,42
+1163,Pemandangan nya seperti yg lu bayangkan,Netral,Netral,0.302092,0.560811,0.137097,0.560811,True,E4b,42
+1169,ada yang lihat anak yang turun dari tangga meluncur paling ngkak😂😂😂😂,Netral,Netral,0.405843,0.560713,0.033444,0.560713,True,E4b,42
+1170,Sekolah ku juga gitu kalo pertama kali dapet mbg satu sekolah langsung heboh 🤣,Netral,Netral,0.330941,0.578696,0.090364,0.578696,True,E4b,42
+1176,Bagus semoga gak keracunan amin😢,Netral,Netral,0.160911,0.627162,0.211927,0.627162,True,E4b,42
+1183,Salfok sama murid yang turun dari ujung 😅😅,Netral,Netral,0.138451,0.839461,0.022089,0.839461,True,E4b,42
+1194,gue salfok sama murid yang seluncuran di tangga 😂😂😂😂,Netral,Netral,0.099065,0.881829,0.019105,0.881829,True,E4b,42
+1199,Aku juga baru dapat MBG setelah 2 tahun 🎉🎉🎉🎉🎉 😊😊,Netral,Netral,0.200401,0.55265,0.246949,0.55265,True,E4b,42
+1200,"Gue nggak salfok sama mbg nya sih , tapi gila...pemandangan nya coy keren bedah , mau pindah sekolah ah 😅😅😅🤯🤯🤯😁😁",Netral,Netral,0.241834,0.705538,0.052628,0.705538,True,E4b,42
+1206,"Luar biasa pemandangannya, dimana itu?",Netral,Netral,0.408004,0.503326,0.088669,0.503326,True,E4b,42
+1219,Salfok sama guru❌ Salfok sama satu bocil turun tangga lewat cara seluncuran di pinggir tangga✅,Netral,Netral,0.097196,0.879078,0.023726,0.879078,True,E4b,42
+1224,Seperti biasa Indonesia kalau bikin mbg lama banget,Negatif,Negatif,0.60606,0.286912,0.107028,0.60606,True,E4b,42
+1232,Salfok sama mbg❌ Salfok sama anak yang turun tangga✔️,Netral,Netral,0.068966,0.905131,0.025903,0.905131,True,E4b,42
+1233,Salfok mbg❎ Salfok sama anak anaknya turun dari pegangan tangganya✅,Netral,Netral,0.107079,0.856654,0.036268,0.856654,True,E4b,42
+1240,"Yang lain SDH pada kekenyangan ..tp mereka baru dapat...,OMG....adilkah ini....?????",Negatif,Negatif,0.539385,0.391265,0.06935,0.539385,True,E4b,42
+1242,Salfok sama mbg ❌ Salfok sma bocil yang turun tangga ✅,Netral,Netral,0.056083,0.916692,0.027226,0.916692,True,E4b,42
+1249,Gua salfok sama yang ditangga co coba liat vidio nya,Netral,Netral,0.077336,0.889402,0.033262,0.889402,True,E4b,42
+1251,Salfok sama mbg❌ Salfok sama anak yang turun dari perosotan tangga✅,Netral,Netral,0.06974,0.904841,0.025419,0.904841,True,E4b,42
+1255,Salfok sama murid yang seluncur tangga aku sering di kelas,Netral,Netral,0.058801,0.913083,0.028117,0.913083,True,E4b,42
+1260,Genre Sunda...semoga sehat selalu kang,Netral,Netral,0.138697,0.508077,0.353226,0.508077,True,E4b,42
+1267,Alamakk ketemu doksli eemmbegee😜,Netral,Netral,0.067777,0.858581,0.073643,0.858581,True,E4b,42
+1268,"Beehh mantep kang, siapa tau jadi lagu opening world war III 😁Canda EmBeGe",Netral,Netral,0.171345,0.794617,0.034038,0.794617,True,E4b,42
+1270,Yang sampe di ulang -ulang ngumpul gak maksa kok,Netral,Netral,0.36261,0.595803,0.041588,0.595803,True,E4b,42
+1277,Mbg makan bergizi gratis❌ Mbg makan beracun gratis✔️🗿,Negatif,Negatif,0.822988,0.127588,0.049424,0.822988,True,E4b,42
+1280,kesini gara² mim mbg jam 3 pagi awokwok,Netral,Netral,0.21669,0.724689,0.058621,0.724689,True,E4b,42
+1287,Bagus lagunya tapi kayak lagu adat 😂😂😂😂😂💯,Netral,Netral,0.153303,0.800424,0.046273,0.800424,True,E4b,42
+1292,Nostalgia banget coy lagunya😂😂,Netral,Netral,0.072087,0.840853,0.08706,0.840853,True,E4b,42
+1295,Makan bergizi gratis lebih seperti makan beracun gratis 😂,Negatif,Negatif,0.846315,0.117539,0.036146,0.846315,True,E4b,42

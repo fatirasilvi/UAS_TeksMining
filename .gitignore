@@ -1,0 +1,20 @@
+# Abaikan bobot model IndoBERT yang berukuran besar (>100MB, akan dimuat dari Hugging Face)
+model/indobert/model.safetensors
+model/indobert/*.bin
+
+# Abaikan cache & file sementara Python / Jupyter / OS
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Abaikan virtual environment & secrets lokal
+venv/
+.venv/
+.env
+.streamlit/secrets.toml
+
+# Abaikan folder backup jika ada
+backup_langkah4_awal/

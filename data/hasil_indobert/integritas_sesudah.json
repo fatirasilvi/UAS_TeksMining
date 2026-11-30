@@ -1,0 +1,55 @@
+{
+  "tahap": "sesudah",
+  "waktu": "2026-11-27 13:20:43",
+  "smoke": false,
+  "lulus": true,
+  "file_hilang": [],
+  "file_hash_berbeda": [],
+  "file": [
+    {
+      "file": "data/data_label.csv",
+      "status": "cocok",
+      "sha256": "fa2bb73619caa1a97bc48956d611cf1e47f6a8b99880130627a2c789a6183c4e"
+    },
+    {
+      "file": "data/split_ids.csv",
+      "status": "cocok",
+      "sha256": "c97111675dc01ebeba17116036c9e079cadeb3fa809641243fd72d45b9f83ebb"
+    },
+    {
+      "file": "data/hasil_klasik.csv",
+      "status": "cocok",
+      "sha256": "86533c2a6954a187274ed4e24d1e42727fcfd8346a47dab7a75cd195ca246f63"
+    },
+    {
+      "file": "data/pred_klasik_uji.csv",
+      "status": "cocok",
+      "sha256": "f9f8f8e37de9ed8f0bc38f4bc47e0d5803938f97010319396be5707b739d045b"
+    },
+    {
+      "file": "data/salah_klasik_terbaik.csv",
+      "status": "cocok",
+      "sha256": "d64404649136b6cc192cc30573f8f263ae8eafd6eba161565525f46c1e7fe53a"
+    },
+    {
+      "file": "model/klasik_terbaik.pkl",
+      "status": "cocok",
+      "sha256": "194af20a6b080a589f2fbbee04689b7e2f033b5762c36e32ed8df84b7a631d62"
+    },
+    {
+      "file": "model/tfidf.pkl",
+      "status": "cocok",
+      "sha256": "0e46aaaec327bc60ff66bc4be41ec1d8ffc20e47c344f736e5c9fe3056e4cca4"
+    },
+    {
+      "file": "model/svm.pkl",
+      "status": "cocok",
+      "sha256": "6edfecdf459b2a96ea1e3132bc48196f433b501232f9216d30c1abf11e53667d"
+    },
+    {
+      "file": "model/info_klasik.json",
+      "status": "cocok",
+      "sha256": "ff5d2288d5653ffc1ea665329f6efe05b21408235f2e70e45619260556d21b34"
+    }
+  ]
+}

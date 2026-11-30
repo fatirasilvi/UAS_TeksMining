@@ -1,0 +1,39 @@
+{
+  "model_dasar": "indobenchmark/indobert-base-p1",
+  "eksperimen_terpilih": "E4b",
+  "seed": 42,
+  "preprocessing": "P1",
+  "max_length": 128,
+  "loss_training": "focal",
+  "label2id": {
+    "Negatif": 0,
+    "Netral": 1,
+    "Positif": 2
+  },
+  "id2label": {
+    "0": "Negatif",
+    "1": "Netral",
+    "2": "Positif"
+  },
+  "modul_preprocessing": "preprocess_indobert.py (fungsi preprocess(teks, mode, vocab))",
+  "sha256_kamus_p2": "896c56d1cbbcfa3b5f5f3c43348fa799e02e5120b5f5d4a0b43b104288eb3576",
+  "catatan_inferensi": "vocab = set(tokenizer.get_vocab()); teks_bersih = preprocess(teks, mode, vocab); lalu tokenisasi truncation=True, max_length.",
+  "val_f1_macro_mean_3seed": 0.691982,
+  "test_f1_macro_seed_utama": 0.723734,
+  "versi": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.1",
+    "datasets": "4.8.5",
+    "accelerate": "1.15.0",
+    "scikit-learn": "1.6.1",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "cuda": "13.0",
+    "cudnn": "92800",
+    "gpu_count": 1,
+    "gpu": "Tesla T4",
+    "mixed_precision_fp16": true
+  },
+  "catatan_validasi": "Cohen's Kappa antar-anotator manusia belum selesai (pending)."
+}

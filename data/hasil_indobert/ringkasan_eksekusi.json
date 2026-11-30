@@ -1,0 +1,66 @@
+{
+  "smoke": false,
+  "versi": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.1",
+    "datasets": "4.8.5",
+    "accelerate": "1.15.0",
+    "scikit-learn": "1.6.1",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "cuda": "13.0",
+    "cudnn": "92800",
+    "gpu_count": 1,
+    "gpu": "Tesla T4",
+    "mixed_precision_fp16": true
+  },
+  "seeds": [
+    42,
+    100,
+    2026
+  ],
+  "jumlah_run": 18,
+  "total_durasi_training_menit": 73.4,
+  "durasi_rata_rata_per_run_dtk": 244.7,
+  "bobot_dilatih_ulang_saat_test": [],
+  "fp16": true,
+  "config": {
+    "model_name": "indobenchmark/indobert-base-p1",
+    "labels": [
+      "Negatif",
+      "Netral",
+      "Positif"
+    ],
+    "split_seed": 42,
+    "inner_val_size": 0.2,
+    "seeds": [
+      42,
+      100,
+      2026
+    ],
+    "seed_utama": 42,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "batch_train": 16,
+    "batch_eval": 32,
+    "max_epochs": 5,
+    "warmup_ratio": 0.1,
+    "scheduler": "linear",
+    "max_grad_norm": 1.0,
+    "early_stopping_patience": 2,
+    "metric_for_best": "eval_f1_macro",
+    "fp16": true,
+    "focal_gamma": 2.0,
+    "focal_alpha": "sqrt",
+    "n_boot": 5000,
+    "boot_seed": 42,
+    "ci_persen": 95,
+    "maxlen_kandidat": [
+      128,
+      256
+    ],
+    "guard_penurunan_f1_kelas": 0.05
+  },
+  "waktu": "2026-11-27 13:20:42"
+}

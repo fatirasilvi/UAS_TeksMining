@@ -1,0 +1,132 @@
+{
+  "key": "pilot_PILOT_L256_s42",
+  "exp": "PILOT_L256",
+  "seed": 42,
+  "cfg_efektif": {
+    "exp": "PILOT_L256",
+    "prep": "P1",
+    "max_len": 256,
+    "loss": "ce",
+    "seed": 42,
+    "epochs_maks": 1,
+    "fp16": true,
+    "model_name": "indobenchmark/indobert-base-p1",
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "batch_train": 16,
+    "batch_eval": 32,
+    "warmup_ratio": 0.1,
+    "scheduler": "linear",
+    "max_grad_norm": 1.0,
+    "early_stopping_patience": 2,
+    "focal_gamma": 2.0,
+    "focal_alpha": "sqrt"
+  },
+  "loss_info": {
+    "jenis": "ce",
+    "bobot": null,
+    "counts": [
+      242,
+      502,
+      88
+    ]
+  },
+  "val": {
+    "accuracy": 0.7211538461538461,
+    "f1_macro": 0.4837514934289128,
+    "f1_weighted": 0.6785997380755445,
+    "precision_macro": 0.4615216201423098,
+    "recall_macro": 0.5091147540983606,
+    "precision_Negatif": 0.6190476190476191,
+    "recall_Negatif": 0.639344262295082,
+    "f1_Negatif": 0.6290322580645161,
+    "support_Negatif": 61,
+    "precision_Netral": 0.7655172413793103,
+    "recall_Netral": 0.888,
+    "f1_Netral": 0.8222222222222222,
+    "support_Netral": 125,
+    "precision_Positif": 0.0,
+    "recall_Positif": 0.0,
+    "f1_Positif": 0.0,
+    "support_Positif": 22
+  },
+  "best_epoch": 1.0,
+  "epochs_dijalankan": 1.0,
+  "berhenti_dini": false,
+  "durasi_train_s": 26.49,
+  "durasi_per_epoch_s": 26.49,
+  "puncak_memori_gpu_gb": 3.192042827606201,
+  "confusion_matrix_val": [
+    [
+      39,
+      22,
+      0
+    ],
+    [
+      14,
+      111,
+      0
+    ],
+    [
+      10,
+      12,
+      0
+    ]
+  ],
+  "log_history": [
+    {
+      "loss": 0.7988137465256911,
+      "grad_norm": 5.044823169708252,
+      "learning_rate": 4.2553191489361704e-07,
+      "epoch": 1.0,
+      "step": 52.0
+    },
+    {
+      "eval_loss": 0.7410643696784973,
+      "eval_accuracy": 0.7211538461538461,
+      "eval_f1_macro": 0.4837514934289128,
+      "eval_f1_weighted": 0.6785997380755445,
+      "eval_precision_macro": 0.4615216201423098,
+      "eval_recall_macro": 0.5091147540983606,
+      "eval_precision_Negatif": 0.6190476190476191,
+      "eval_recall_Negatif": 0.639344262295082,
+      "eval_f1_Negatif": 0.6290322580645161,
+      "eval_precision_Netral": 0.7655172413793103,
+      "eval_recall_Netral": 0.888,
+      "eval_f1_Netral": 0.8222222222222222,
+      "eval_precision_Positif": 0.0,
+      "eval_recall_Positif": 0.0,
+      "eval_f1_Positif": 0.0,
+      "eval_runtime": 0.2786,
+      "eval_samples_per_second": 746.694,
+      "eval_steps_per_second": 25.129,
+      "epoch": 1.0,
+      "step": 52.0
+    },
+    {
+      "train_runtime": 25.7786,
+      "train_samples_per_second": 32.275,
+      "train_steps_per_second": 2.017,
+      "total_flos": 31244718355200.0,
+      "train_loss": 0.7988137465256911,
+      "epoch": 1.0,
+      "step": 52.0
+    }
+  ],
+  "versi": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.1",
+    "datasets": "4.8.5",
+    "accelerate": "1.15.0",
+    "scikit-learn": "1.6.1",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "cuda": "13.0",
+    "cudnn": "92800",
+    "gpu_count": 1,
+    "gpu": "Tesla T4",
+    "mixed_precision_fp16": true
+  },
+  "waktu_selesai": "2026-11-27 12:02:04"
+}

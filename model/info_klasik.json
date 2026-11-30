@@ -1,0 +1,171 @@
+{
+  "seed": 42,
+  "sklearn": "1.9.0",
+  "active_preprocessing_variant": "V3_norm_negasi_stem",
+  "active_preprocessing_options": {
+    "norm": true,
+    "negasi": true,
+    "emoji": false,
+    "stem": true
+  },
+  "split": {
+    "method": "80/20 stratified train_test_split",
+    "file": "data/split_ids.csv",
+    "n_train": 1040,
+    "n_test": 260,
+    "sha256_split_ids": "c97111675dc01ebeba17116036c9e079cadeb3fa809641243fd72d45b9f83ebb",
+    "sha256_data_label": "fa2bb73619caa1a97bc48956d611cf1e47f6a8b99880130627a2c789a6183c4e"
+  },
+  "labels": [
+    "Negatif",
+    "Netral",
+    "Positif"
+  ],
+  "terbaik": {
+    "varian": "V3_norm_negasi_stem",
+    "model": "Logistic Regression",
+    "bobot": "balanced"
+  },
+  "sha256_data_label": "fa2bb73619caa1a97bc48956d611cf1e47f6a8b99880130627a2c789a6183c4e",
+  "artifacts": {
+    "klasik_terbaik.pkl": {
+      "artifact": "klasik_terbaik.pkl",
+      "varian": "V3_norm_negasi_stem",
+      "opsi_preprocess": {
+        "norm": true,
+        "negasi": true,
+        "emoji": false,
+        "stem": true
+      },
+      "algoritma": "Logistic Regression (LogisticRegression)",
+      "bobot": "balanced",
+      "hyperparameter": {
+        "C": 10,
+        "min_df": 1,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "cv_f1_macro": 0.657299,
+      "test_f1_macro": 0.696237,
+      "sklearn_version": "1.9.0",
+      "tfidf_features": {
+        "vocab_size": 10052,
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 1,
+        "sublinear_tf": true
+      },
+      "labels": [
+        "Negatif",
+        "Netral",
+        "Positif"
+      ],
+      "random_state": 42,
+      "split": {
+        "method": "80/20 stratified train_test_split",
+        "file": "data/split_ids.csv",
+        "n_train": 1040,
+        "n_test": 260,
+        "sha256_split_ids": "c97111675dc01ebeba17116036c9e079cadeb3fa809641243fd72d45b9f83ebb",
+        "sha256_data_label": "fa2bb73619caa1a97bc48956d611cf1e47f6a8b99880130627a2c789a6183c4e"
+      }
+    },
+    "svm.pkl": {
+      "artifact": "svm.pkl + tfidf.pkl",
+      "varian": "V3_norm_negasi_stem",
+      "opsi_preprocess": {
+        "norm": true,
+        "negasi": true,
+        "emoji": false,
+        "stem": true
+      },
+      "algoritma": "SVM (LinearSVC) (LinearSVC)",
+      "bobot": "balanced",
+      "hyperparameter": {
+        "C": 1,
+        "min_df": 1,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "cv_f1_macro": 0.654464,
+      "test_f1_macro": 0.69746,
+      "sklearn_version": "1.9.0",
+      "tfidf_features": {
+        "vocab_size": 10052,
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 1,
+        "sublinear_tf": true
+      },
+      "labels": [
+        "Negatif",
+        "Netral",
+        "Positif"
+      ],
+      "random_state": 42,
+      "split": {
+        "method": "80/20 stratified train_test_split",
+        "file": "data/split_ids.csv",
+        "n_train": 1040,
+        "n_test": 260,
+        "sha256_split_ids": "c97111675dc01ebeba17116036c9e079cadeb3fa809641243fd72d45b9f83ebb",
+        "sha256_data_label": "fa2bb73619caa1a97bc48956d611cf1e47f6a8b99880130627a2c789a6183c4e"
+      }
+    },
+    "tfidf.pkl": {
+      "artifact": "svm.pkl + tfidf.pkl",
+      "varian": "V3_norm_negasi_stem",
+      "opsi_preprocess": {
+        "norm": true,
+        "negasi": true,
+        "emoji": false,
+        "stem": true
+      },
+      "algoritma": "SVM (LinearSVC) (LinearSVC)",
+      "bobot": "balanced",
+      "hyperparameter": {
+        "C": 1,
+        "min_df": 1,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "cv_f1_macro": 0.654464,
+      "test_f1_macro": 0.69746,
+      "sklearn_version": "1.9.0",
+      "tfidf_features": {
+        "vocab_size": 10052,
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 1,
+        "sublinear_tf": true
+      },
+      "labels": [
+        "Negatif",
+        "Netral",
+        "Positif"
+      ],
+      "random_state": 42,
+      "split": {
+        "method": "80/20 stratified train_test_split",
+        "file": "data/split_ids.csv",
+        "n_train": 1040,
+        "n_test": 260,
+        "sha256_split_ids": "c97111675dc01ebeba17116036c9e079cadeb3fa809641243fd72d45b9f83ebb",
+        "sha256_data_label": "fa2bb73619caa1a97bc48956d611cf1e47f6a8b99880130627a2c789a6183c4e"
+      }
+    }
+  },
+  "backup_initial_v0_artifacts": "backup_langkah4_awal/model/"
+}
