@@ -490,6 +490,48 @@ st.markdown(
         font-size: 0.85rem !important;
     }
 
+    /* File Uploader Dropzone (Compact, High Contrast, Pink Browse Button) */
+    [data-testid="stFileUploader"] {
+        max-width: 480px !important;
+    }
+    [data-testid="stFileUploaderDropzone"] {
+        background-color: #F8FAFC !important;
+        border: 1.5px dashed #CBD5E1 !important;
+        border-radius: 10px !important;
+        padding: 12px 16px !important;
+    }
+    [data-testid="stFileUploaderDropzone"]:hover {
+        border-color: #E93A7D !important;
+        background-color: #FDF2F8 !important;
+    }
+    [data-testid="stFileUploaderDropzone"] small,
+    [data-testid="stFileUploaderDropzone"] span,
+    [data-testid="stFileUploaderDropzone"] div,
+    [data-testid="stFileUploaderDropzone"] p {
+        color: #475569 !important;
+    }
+    [data-testid="stFileUploaderDropzone"] svg {
+        fill: #64748B !important;
+        color: #64748B !important;
+    }
+    [data-testid="stFileUploaderDropzone"] button {
+        background-color: #E93A7D !important;
+        color: #FFFFFF !important;
+        border: none !important;
+        border-radius: 8px !important;
+        padding: 0.42rem 0.95rem !important;
+        font-weight: 600 !important;
+        font-size: 0.8rem !important;
+        box-shadow: none !important;
+    }
+    [data-testid="stFileUploaderDropzone"] button * {
+        color: #FFFFFF !important;
+    }
+    [data-testid="stFileUploaderDropzone"] button:hover {
+        background-color: #D81B60 !important;
+        color: #FFFFFF !important;
+    }
+
     /* Tabel Data Bergaya Order Status Table (Header Gelap #262D40) */
     .admin-table-card {
         background-color: #FFFFFF;
@@ -946,7 +988,9 @@ if halaman == "Prediksi Sentimen":
         unsafe_allow_html=True,
     )
 
-    uploaded_csv = st.file_uploader("Pilih file CSV", type=["csv"])
+    col_up, _ = st.columns([1.2, 1])
+    with col_up:
+        uploaded_csv = st.file_uploader("Pilih file CSV", type=["csv"])
     if uploaded_csv is not None:
         try:
             df_upload = pd.read_csv(uploaded_csv, encoding="utf-8-sig")
