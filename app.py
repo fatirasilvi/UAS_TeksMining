@@ -34,24 +34,38 @@ from model.preprocess_klasik import VARIAN, bersihkan, muat_cache  # noqa: E402
 from model.indobert.preprocess_indobert import bersihkan_p1  # noqa: E402
 
 # ---------------------------------------------------------------------------
-# Konfigurasi Halaman & Gaya CSS
+# Konfigurasi Halaman & Sistem Desain Flat Minimalis
 # ---------------------------------------------------------------------------
 st.set_page_config(
-    page_title="Sentimen MBG — ML Klasik vs IndoBERT",
-    page_icon="🍱",
+    page_title="Analisis Sentimen MBG — ML Klasik vs IndoBERT",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
 LABELS = ["Negatif", "Netral", "Positif"]
-LABEL_COLORS = {
-    "Positif": {"bg": "#dcfce7", "border": "#16a34a", "text": "#166534", "bar": "#2a9d8f", "icon": "🟢"},
-    "Netral": {"bg": "#f1f5f9", "border": "#64748b", "text": "#334155", "bar": "#8d99ae", "icon": "⚪"},
-    "Negatif": {"bg": "#fee2e2", "border": "#dc2626", "text": "#991b1b", "bar": "#e76f51", "icon": "🔴"},
+LABEL_STYLES = {
+    "Positif": {
+        "card_bg": "#E5F5EC",
+        "pill_bg": "#D1FAE5",
+        "text": "#065F46",
+        "bar": "#10B981",
+    },
+    "Netral": {
+        "card_bg": "#FCF6E3",
+        "pill_bg": "#F3E8C6",
+        "text": "#78350F",
+        "bar": "#6B7280",
+    },
+    "Negatif": {
+        "card_bg": "#FDECEC",
+        "pill_bg": "#FEE2E2",
+        "text": "#991B1B",
+        "bar": "#EF4444",
+    },
 }
 
 CONTOH_KOMENTAR = {
-    "Positif": "Menu nya MBG enak banget, saking enak nya saya kalo boleh minta nambah dong, emang top deh program nya pak prabowo. Maju terossss 😊",
+    "Positif": "Menu nya MBG enak banget, saking enak nya saya kalo boleh minta nambah dong, emang top deh program nya pak prabowo. Maju terossss",
     "Negatif": "Secara nalar aja bansos aja di korupsi sama pejabat apalagi makan gratis ini, di sekolah banyak yang takut keracunan",
     "Netral": "Kalau di sekolah anak ku area Balikpapan belum dapat MBG, kira-kira kapan ya jadwal pembagiannya?",
     "Sarkasme": "Kalo iklan pasti sangat bagus, tulisan menu ayam semur pas dibuka ternyata cuma telur ayam kwkwkw",
@@ -60,50 +74,363 @@ CONTOH_KOMENTAR = {
 st.markdown(
     """
     <style>
-    .hero-card {
-        background: linear-gradient(135deg, #1e293b 0%, #0f766e 100%);
-        color: #ffffff;
-        padding: 1.35rem 1.6rem;
-        border-radius: 14px;
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+    html, body, [class*="css"] {
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        color: #111827;
+    }
+
+    /* Kanvas Utama Putih Bersih & Sembunyikan Elemen Default */
+    .stApp {
+        background-color: #FFFFFF !important;
+    }
+    .block-container {
+        padding-top: 2rem !important;
+        padding-bottom: 3rem !important;
+        max-width: 1280px !important;
+    }
+    footer {
+        visibility: hidden;
+    }
+    #MainMenu {
+        visibility: hidden;
+    }
+
+    /* Sidebar Dark Matte (#161618) */
+    [data-testid="stSidebar"] {
+        background-color: #161618 !important;
+        border-right: 1px solid #27272A !important;
+    }
+    [data-testid="stSidebar"] * {
+        color: #A1A1AA;
+    }
+    .sidebar-brand {
+        padding: 0.25rem 0 1.25rem 0;
+        border-bottom: 1px solid #27272A;
         margin-bottom: 1.1rem;
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
     }
-    .hero-card h2 {
-        color: #ffffff !important;
-        margin: 0 0 0.35rem 0;
-        font-size: 1.45rem;
+    .sidebar-brand-title {
+        color: #FFFFFF !important;
+        font-size: 1.05rem;
         font-weight: 700;
+        letter-spacing: -0.01em;
+        margin: 0 0 0.25rem 0;
     }
-    .hero-card p {
-        color: #e2e8f0;
+    .sidebar-brand-sub {
+        color: #A1A1AA !important;
+        font-size: 0.78rem;
+        line-height: 1.4;
         margin: 0;
-        font-size: 0.94rem;
     }
-    .model-box {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
+    .sidebar-section-label {
+        color: #71717A !important;
+        font-size: 0.72rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin: 0 0 0.5rem 0;
+    }
+
+    /* Radio Navigasi Vertikal di Sidebar tanpa bulatan radio default */
+    [data-testid="stSidebar"] [data-testid="stRadio"] > label {
+        display: none !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] {
+        gap: 0.35rem !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label {
+        background-color: transparent !important;
+        border-radius: 10px !important;
+        padding: 0.62rem 0.85rem !important;
+        margin: 0 !important;
+        transition: background-color 0.15s ease;
+        cursor: pointer !important;
+        width: 100% !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label:hover {
+        background-color: #202024 !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label > div:first-child {
+        display: none !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label p {
+        color: #A1A1AA !important;
+        font-size: 0.88rem !important;
+        font-weight: 500 !important;
+        margin: 0 !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked) {
+        background-color: #27272A !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked) p {
+        color: #FFFFFF !important;
+        font-weight: 600 !important;
+    }
+
+    /* Badge Info Model Aktif di Sidebar Bawah */
+    .sidebar-footer {
+        margin-top: 1.75rem;
+        padding-top: 1.15rem;
+        border-top: 1px solid #27272A;
+    }
+    .sidebar-badge {
+        background-color: #202024;
+        border: 1px solid #27272A;
         border-radius: 12px;
-        padding: 1.15rem 1.25rem;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-        margin-bottom: 0.75rem;
+        padding: 0.7rem 0.85rem;
+        margin-bottom: 0.6rem;
     }
-    .badge-sentimen {
+    .sidebar-badge-head {
+        color: #FFFFFF !important;
+        font-size: 0.78rem;
+        font-weight: 600;
+        margin: 0 0 0.2rem 0;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+    .status-dot {
         display: inline-block;
-        padding: 0.45rem 1rem;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background-color: #10B981;
+    }
+    .status-dot-warn {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background-color: #F59E0B;
+    }
+    .sidebar-badge-meta {
+        color: #A1A1AA !important;
+        font-size: 0.73rem;
+        line-height: 1.35;
+        margin: 0;
+    }
+
+    /* Tipografi Header Halaman Utama */
+    .page-header {
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #E5E7EB;
+    }
+    .page-title {
+        color: #111827 !important;
+        font-size: 1.65rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin: 0 0 0.3rem 0;
+    }
+    .page-subtitle {
+        color: #6B7280 !important;
+        font-size: 0.92rem;
+        line-height: 1.5;
+        margin: 0;
+    }
+    .section-title {
+        color: #111827 !important;
+        font-size: 1.08rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        margin: 1.25rem 0 0.75rem 0;
+    }
+
+    /* Kartu Pastel Flat (Tanpa Shadow, border-radius: 16px) */
+    .pastel-card {
+        border-radius: 16px;
+        padding: 1.25rem 1.35rem;
+        margin-bottom: 0.85rem;
+        border: none;
+        box-shadow: none !important;
+    }
+    .bg-pastel-blue {
+        background-color: #EBF3FE;
+    }
+    .bg-pastel-purple {
+        background-color: #EFEAF8;
+    }
+    .bg-pastel-mint {
+        background-color: #E5F5EC;
+    }
+    .bg-pastel-cream {
+        background-color: #FCF6E3;
+    }
+    .bg-pastel-red {
+        background-color: #FDECEC;
+    }
+    .card-kicker {
+        color: #6B7280;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin: 0 0 0.3rem 0;
+    }
+    .card-title {
+        color: #111827;
+        font-size: 1.02rem;
+        font-weight: 700;
+        margin: 0 0 0.25rem 0;
+    }
+    .card-metric-big {
+        color: #111827;
+        font-size: 1.55rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin: 0.25rem 0;
+    }
+    .card-sub {
+        color: #4B5563;
+        font-size: 0.82rem;
+        line-height: 1.45;
+        margin: 0;
+    }
+
+    /* Kartu Aksen Gelap (Dark Highlight Card #18181B) */
+    .dark-highlight-card {
+        background-color: #18181B;
+        color: #FFFFFF;
+        border-radius: 16px;
+        padding: 1.2rem 1.3rem 0.9rem 1.3rem;
+        margin-bottom: 0.65rem;
+    }
+    .dark-card-title {
+        color: #FFFFFF !important;
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin: 0 0 0.25rem 0;
+    }
+    .dark-card-sub {
+        color: #A1A1AA !important;
+        font-size: 0.8rem;
+        line-height: 1.45;
+        margin: 0 0 0.5rem 0;
+    }
+
+    /* Tombol Utama Solid Gelap & Tombol Pill Biru Muda */
+    div.stButton > button[kind="primary"] {
+        background-color: #18181B !important;
+        color: #FFFFFF !important;
+        border: none !important;
+        border-radius: 999px !important;
+        padding: 0.55rem 1.4rem !important;
+        font-weight: 600 !important;
+        font-size: 0.88rem !important;
+        box-shadow: none !important;
+    }
+    div.stButton > button[kind="primary"]:hover {
+        background-color: #27272A !important;
+        color: #FFFFFF !important;
+    }
+    div.stButton > button[kind="secondary"] {
+        background-color: #BFDBFE !important;
+        color: #111827 !important;
+        border: none !important;
+        border-radius: 999px !important;
+        padding: 0.42rem 0.9rem !important;
+        font-weight: 600 !important;
+        font-size: 0.8rem !important;
+        box-shadow: none !important;
+    }
+    div.stButton > button[kind="secondary"]:hover {
+        background-color: #93C5FD !important;
+        color: #111827 !important;
+    }
+
+    /* Text Area & Input Bersih */
+    .stTextArea textarea, .stTextInput input {
+        background-color: #F9FAFB !important;
+        border: 1px solid #E5E7EB !important;
+        border-radius: 12px !important;
+        color: #111827 !important;
+        font-size: 0.9rem !important;
+    }
+    .stTextArea textarea:focus, .stTextInput input:focus {
+        border-color: #18181B !important;
+        box-shadow: none !important;
+    }
+
+    /* Output Prediksi & Progress Bar Flat */
+    .pred-label-pill {
+        display: inline-block;
+        padding: 0.35rem 0.85rem;
         border-radius: 999px;
         font-weight: 700;
-        font-size: 1.02rem;
-        margin: 0.35rem 0 0.65rem 0;
+        font-size: 0.88rem;
+        margin: 0.35rem 0 0.85rem 0;
     }
-    .preproc-box {
-        background: #f8fafc;
-        border-left: 4px solid #2a9d8f;
-        padding: 0.6rem 0.85rem;
-        border-radius: 6px;
-        font-family: monospace;
-        font-size: 0.86rem;
-        color: #1e293b;
+    .prob-row {
+        margin-bottom: 0.55rem;
+    }
+    .prob-header {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 0.2rem;
+    }
+    .prob-track {
+        width: 100%;
+        height: 8px;
+        background-color: rgba(17, 24, 39, 0.08);
+        border-radius: 999px;
+        overflow: hidden;
+    }
+    .prob-fill {
+        height: 100%;
+        border-radius: 999px;
+    }
+    .preproc-code {
+        background-color: #F9FAFB;
+        border: 1px solid #E5E7EB;
+        border-radius: 10px;
+        padding: 0.65rem 0.85rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.82rem;
+        color: #111827;
         word-break: break-word;
+    }
+
+    /* Tabel Minimalis (Garis Horizontal Tipis) */
+    .minimal-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.86rem;
+        margin: 0.5rem 0 1rem 0;
+    }
+    .minimal-table th {
+        text-align: left;
+        color: #6B7280;
+        font-weight: 600;
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 0.75rem 0.85rem;
+        border-bottom: 1px solid #E5E7EB;
+        background-color: #FFFFFF;
+    }
+    .minimal-table td {
+        color: #111827;
+        padding: 0.8rem 0.85rem;
+        border-bottom: 1px solid #F3F4F6;
+        vertical-align: top;
+    }
+    .minimal-table tr:last-child td {
+        border-bottom: 1px solid #E5E7EB;
+    }
+    .row-highlight td {
+        background-color: #E5F5EC;
+        font-weight: 600;
+    }
+
+    hr.thin-divider {
+        border: none;
+        border-top: 1px solid #E5E7EB;
+        margin: 1.75rem 0;
     }
     </style>
     """,
@@ -114,7 +441,7 @@ st.markdown(
 # ---------------------------------------------------------------------------
 # Pemuatan Model & Data dengan Cache (@st.cache_resource & @st.cache_data)
 # ---------------------------------------------------------------------------
-@st.cache_resource(show_spinner="Memuat model ML Klasik Terbaik (Logistic Regression V3)...")
+@st.cache_resource(show_spinner="Memuat model Logistic Regression V3...")
 def load_klasik_model():
     """Muat bundel model/klasik_terbaik.pkl dan stem_cache.json secara read-only."""
     cache_path = MODEL_DIR / "stem_cache.json"
@@ -153,7 +480,7 @@ def _ambil_hf_model_id() -> str:
     return ""
 
 
-@st.cache_resource(show_spinner="Memuat model Transformer IndoBERT (E4b - Focal Loss, P1)...")
+@st.cache_resource(show_spinner="Memuat model IndoBERT (E4b - Focal Loss, P1)...")
 def load_indobert_model():
     """Muat IndoBERT dari model/indobert lokal jika model.safetensors tersedia;
     jika tidak tersedia (mis. di Streamlit Cloud), muat dari Hugging Face Hub via HF_MODEL_ID.
@@ -163,18 +490,18 @@ def load_indobert_model():
 
     if local_safetensors.exists():
         sumber = str(INDOBERT_DIR)
-        mode_sumber = "Lokal (model/indobert/model.safetensors)"
+        mode_sumber = "Lokal (model/indobert)"
     elif hf_model_id:
         sumber = hf_model_id
-        mode_sumber = f"Hugging Face Hub ({hf_model_id})"
+        mode_sumber = f"HF Hub ({hf_model_id})"
     else:
         return {
             "ready": False,
             "sumber": None,
             "error": (
-                "File lokal `model/indobert/model.safetensors` tidak ditemukan dan `HF_MODEL_ID` belum diset. "
-                "Untuk deployment di Streamlit Community Cloud, tambahkan `HF_MODEL_ID = \"username/nama-repo-indobert\"` "
-                "pada **App Settings → Secrets** atau set environment variable `HF_MODEL_ID`."
+                "File lokal model/indobert/model.safetensors tidak ditemukan dan variabel HF_MODEL_ID belum diatur. "
+                "Untuk deployment di Streamlit Community Cloud, tambahkan HF_MODEL_ID = \"username/repo-indobert\" "
+                "pada App Settings > Secrets atau atur environment variable HF_MODEL_ID."
             ),
         }
 
@@ -199,7 +526,7 @@ def load_indobert_model():
         return {
             "ready": False,
             "sumber": mode_sumber,
-            "error": f"Gagal memuat model IndoBERT dari `{sumber}`: {exc}",
+            "error": f"Gagal memuat model IndoBERT dari {sumber}: {exc}",
         }
 
 
@@ -291,231 +618,211 @@ def prediksi_indobert(teks_list: list[str], ib_bundle: dict, batch_size: int = 3
     return hasil
 
 
-def buat_chart_probabilitas(prob_map: dict, judul: str):
-    """Buat horizontal bar chart kecil untuk probabilitas 3 kelas sentimen."""
-    fig, ax = plt.subplots(figsize=(4.6, 1.85), dpi=110)
-    urutan = ["Positif", "Netral", "Negatif"]
-    nilai = [prob_map.get(k, 0.0) * 100 for k in urutan]
-    warna = [LABEL_COLORS[k]["bar"] for k in urutan]
+def render_kartu_prediksi(judul_model: str, subjudul_model: str, hasil: dict) -> str:
+    label = hasil["label"]
+    conf = hasil["confidence"] * 100
+    probs = hasil["probs"]
+    st_cfg = LABEL_STYLES.get(label, LABEL_STYLES["Netral"])
 
-    bars = ax.barh(urutan, nilai, color=warna, height=0.55, edgecolor="white")
-    ax.set_xlim(0, 112)
-    ax.set_xlabel("Probabilitas (%)", fontsize=8)
-    ax.set_title(judul, fontsize=8.8, fontweight="bold", pad=5)
-    ax.tick_params(axis="both", labelsize=8.5)
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
-    ax.invert_yaxis()
-
-    for bar, v in zip(bars, nilai):
-        ax.text(
-            v + 1.5,
-            bar.get_y() + bar.get_height() / 2,
-            f"{v:.1f}%",
-            va="center",
-            ha="left",
-            fontsize=8,
-            fontweight="bold",
-            color="#1e293b",
+    bars_html = ""
+    for k in ["Positif", "Netral", "Negatif"]:
+        pct = probs.get(k, 0.0) * 100
+        bar_color = LABEL_STYLES[k]["bar"]
+        bars_html += (
+            f'<div class="prob-row">'
+            f'<div class="prob-header"><span>{k}</span><span>{pct:.1f}%</span></div>'
+            f'<div class="prob-track"><div class="prob-fill" style="width:{pct:.1f}%; background:{bar_color};"></div></div>'
+            f"</div>"
         )
-    plt.tight_layout()
-    return fig
 
-
-def render_badge_sentimen(label: str, confidence: float) -> str:
-    cfg = LABEL_COLORS.get(label, LABEL_COLORS["Netral"])
     return (
-        f'<div class="badge-sentimen" style="background:{cfg["bg"]}; '
-        f'border:1.5px solid {cfg["border"]}; color:{cfg["text"]};">'
-        f'{cfg["icon"]} {label} &nbsp;|&nbsp; Confidence: {confidence * 100:.2f}%'
+        f'<div class="pastel-card" style="background-color:{st_cfg["card_bg"]};">'
+        f'<p class="card-kicker">{subjudul_model}</p>'
+        f'<p class="card-title">{judul_model}</p>'
+        f'<div class="pred-label-pill" style="background-color:{st_cfg["pill_bg"]}; color:{st_cfg["text"]};">'
+        f"Prediksi: {label} &nbsp;&middot;&nbsp; Confidence {conf:.2f}%"
+        f"</div>"
+        f"{bars_html}"
         f"</div>"
     )
 
 
 # ---------------------------------------------------------------------------
-# Sidebar Informasi Proyek & Status Model
+# Inisialisasi Model & Navigasi Sidebar Dark Matte
 # ---------------------------------------------------------------------------
 klasik_bundle = load_klasik_model()
 ib_bundle = load_indobert_model()
 
 with st.sidebar:
-    st.markdown("### 🍱 Sentimen Kebijakan MBG")
-    st.caption(
-        "Proyek Akhir (UAS) Text Mining — Klasifikasi Sentimen Komentar YouTube terhadap "
-        "**Program Makan Bergizi Gratis (MBG)**."
-    )
-    st.divider()
-
-    st.markdown("#### ⚙️ Status Model Aktif")
-    st.success(
-        "**ML Klasik Terbaik (CV):**\n"
-        "- Logistic Regression (`balanced`, `C=10`)\n"
-        "- Varian: `V3_norm_negasi_stem`\n"
-        "- Fitur TF-IDF: `10.052` `(1,2)-gram`"
-    )
-
-    if ib_bundle.get("ready"):
-        st.success(
-            "**Transformer Terbaik:**\n"
-            "- `indobenchmark/indobert-base-p1`\n"
-            "- Konfigurasi: `E4b` (*Focal Loss* $\\gamma=2,0$)\n"
-            "- Preprocessing: `P1` (`max_length=128`)\n"
-            f"- Sumber: `{ib_bundle['sumber']}`"
-        )
-    else:
-        st.warning("**IndoBERT Belum Aktif**\n\n" + str(ib_bundle.get("error", "")))
-
-    st.divider()
-    st.markdown("#### 📊 Ringkasan Dataset")
     st.markdown(
-        "- **Sumber**: YouTube Data API v3\n"
-        "- **Total Data**: `1.300` komentar\n"
-        "- **Split**: `1.040` Latih / `260` Uji (*Stratified*, `seed=42`)\n"
-        "- **Distribusi**: Netral `60,31%`, Negatif `29,08%`, Positif `10,62%` (Rasio `5,68 : 1`)"
+        """
+        <div class="sidebar-brand">
+            <p class="sidebar-brand-title">Sentimen Kebijakan MBG</p>
+            <p class="sidebar-brand-sub">Komparasi ML Klasik dan Transformer pada Komentar YouTube</p>
+        </div>
+        <p class="sidebar-section-label">Navigasi Halaman</p>
+        """,
+        unsafe_allow_html=True,
     )
 
-# ---------------------------------------------------------------------------
-# Header Utama
-# ---------------------------------------------------------------------------
-st.markdown(
-    """
-    <div class="hero-card">
-        <h2>🍱 Analisis Sentimen Masyarakat terhadap Program Makan Bergizi Gratis (MBG)</h2>
-        <p>Perbandingan Performa Machine Learning Klasik (TF-IDF + Naive Bayes, Logistic Regression, SVM)
-        dan Transformer (IndoBERT) pada Komentar YouTube</p>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
+    halaman = st.radio(
+        "Navigasi",
+        options=[
+            "Prediksi Sentimen",
+            "Evaluasi Model",
+            "Eksplorasi Data",
+            "Error Analysis",
+        ],
+        label_visibility="collapsed",
+    )
 
-# ---------------------------------------------------------------------------
-# 4 Tab Utama Aplikasi
-# ---------------------------------------------------------------------------
-tab1, tab2, tab3, tab4 = st.tabs(
-    [
-        "🔍 1. Prediksi Sentimen (Interaktif)",
-        "📈 2. Perbandingan Model & Evaluasi",
-        "📊 3. Eksplorasi Data (EDA)",
-        "🧪 4. Error Analysis",
-    ]
-)
+    ib_dot_cls = "status-dot" if ib_bundle.get("ready") else "status-dot-warn"
+    ib_status_txt = ib_bundle.get("sumber") if ib_bundle.get("ready") else "Belum Terhubung"
+
+    st.markdown(
+        f"""
+        <div class="sidebar-footer">
+            <p class="sidebar-section-label">Model Aktif</p>
+            <div class="sidebar-badge">
+                <p class="sidebar-badge-head"><span class="status-dot"></span>Logistic Regression V3</p>
+                <p class="sidebar-badge-meta">TF-IDF (1,2)-gram &middot; Balanced &middot; 10.052 fitur</p>
+            </div>
+            <div class="sidebar-badge">
+                <p class="sidebar-badge-head"><span class="{ib_dot_cls}"></span>IndoBERT Base P1 (E4b)</p>
+                <p class="sidebar-badge-meta">Focal Loss (gamma=2,0) &middot; {ib_status_txt}</p>
+            </div>
+            <div class="sidebar-badge">
+                <p class="sidebar-badge-head">Dataset Terstratifikasi</p>
+                <p class="sidebar-badge-meta">1.300 komentar (1.040 latih / 260 uji, seed=42)</p>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
 
 # ===========================================================================
-# TAB 1: PREDIKSI SENTIMEN INTERAKTIF (SINGLE & BATCH CSV)
+# HALAMAN 1: PREDIKSI SENTIMEN
 # ===========================================================================
-with tab1:
-    st.subheader("🔍 Uji Prediksi Sentimen Secara Langsung (ML Klasik V3 vs IndoBERT)")
-    st.write(
-        "Masukkan komentar terkait **Program Makan Bergizi Gratis (MBG)** atau klik salah satu tombol "
-        "contoh cepat di bawah ini untuk membandingkan hasil prediksi kedua pendekatan secara berdampingan."
+if halaman == "Prediksi Sentimen":
+    st.markdown(
+        """
+        <div class="page-header">
+            <h1 class="page-title">Prediksi Sentimen Komentar</h1>
+            <p class="page-subtitle">
+                Uji klasifikasi sentimen secara simultan menggunakan model Machine Learning Klasik terbaik
+                (Logistic Regression V3) dan Transformer (IndoBERT Seed 42).
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     if "input_komentar" not in st.session_state:
         st.session_state["input_komentar"] = CONTOH_KOMENTAR["Positif"]
 
-    st.markdown("**Pilih Contoh Komentar Cepat:**")
-    c_btn1, c_btn2, c_btn3, c_btn4 = st.columns(4)
-    if c_btn1.button("🟢 Contoh Positif", use_container_width=True):
-        st.session_state["input_komentar"] = CONTOH_KOMENTAR["Positif"]
-    if c_btn2.button("🔴 Contoh Negatif", use_container_width=True):
-        st.session_state["input_komentar"] = CONTOH_KOMENTAR["Negatif"]
-    if c_btn3.button("⚪ Contoh Netral", use_container_width=True):
-        st.session_state["input_komentar"] = CONTOH_KOMENTAR["Netral"]
-    if c_btn4.button("🎭 Contoh Sarkasme", use_container_width=True):
-        st.session_state["input_komentar"] = CONTOH_KOMENTAR["Sarkasme"]
+    col_input, col_quick = st.columns([2, 1], gap="large")
 
-    teks_input = st.text_area(
-        "Teks Komentar YouTube:",
-        key="input_komentar",
-        height=110,
-        placeholder="Ketik atau tempel komentar tentang program Makan Bergizi Gratis (MBG)...",
-    )
+    with col_quick:
+        st.markdown(
+            """
+            <div class="dark-highlight-card">
+                <p class="dark-card-title">Contoh Komentar Cepat</p>
+                <p class="dark-card-sub">
+                    Pilih salah satu sampel komentar uji di bawah ini untuk mengisi kolom teks secara otomatis.
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        q1, q2 = st.columns(2)
+        if q1.button("Sampel Positif", type="secondary", width="stretch"):
+            st.session_state["input_komentar"] = CONTOH_KOMENTAR["Positif"]
+        if q2.button("Sampel Negatif", type="secondary", width="stretch"):
+            st.session_state["input_komentar"] = CONTOH_KOMENTAR["Negatif"]
 
-    jalankan_pred = st.button("🚀 Analisis Sentimen", type="primary", use_container_width=True)
+        q3, q4 = st.columns(2)
+        if q3.button("Sampel Netral", type="secondary", width="stretch"):
+            st.session_state["input_komentar"] = CONTOH_KOMENTAR["Netral"]
+        if q4.button("Sampel Sarkasme", type="secondary", width="stretch"):
+            st.session_state["input_komentar"] = CONTOH_KOMENTAR["Sarkasme"]
+
+    with col_input:
+        teks_input = st.text_area(
+            "Teks Komentar YouTube",
+            key="input_komentar",
+            height=135,
+            placeholder="Masukkan komentar mengenai Program Makan Bergizi Gratis (MBG)...",
+        )
+        jalankan_pred = st.button("Analisis Sentimen", type="primary")
 
     if jalankan_pred:
         if not teks_input or not teks_input.strip():
-            st.warning("Silakan masukkan teks komentar terlebih dahulu sebelum menjalankan analisis.")
+            st.warning("Kolom komentar masih kosong. Silakan masukkan teks komentar terlebih dahulu.")
         else:
             hasil_lr = prediksi_klasik([teks_input], klasik_bundle)[0]
             hasil_ib = prediksi_indobert([teks_input], ib_bundle)[0] if ib_bundle.get("ready") else None
 
-            col_kiri, col_kanan = st.columns(2, gap="large")
+            st.markdown('<p class="section-title">Hasil Klasifikasi Model</p>', unsafe_allow_html=True)
+            out_kiri, out_kanan = st.columns(2, gap="large")
 
-            # --- Kolom Kiri: ML Klasik Terbaik (Logistic Regression V3) ---
-            with col_kiri:
-                st.markdown('<div class="model-box">', unsafe_allow_html=True)
-                st.markdown("#### 🧠 ML Klasik Terbaik — Logistic Regression (V3)")
-                st.caption("TF-IDF `(1,2)-gram` + `class_weight='balanced'` | Varian `V3_norm_negasi_stem`")
+            with out_kiri:
                 st.markdown(
-                    render_badge_sentimen(hasil_lr["label"], hasil_lr["confidence"]),
+                    render_kartu_prediksi(
+                        "Logistic Regression (V3 Balanced)",
+                        "Machine Learning Klasik Terbaik CV",
+                        hasil_lr,
+                    ),
                     unsafe_allow_html=True,
                 )
+                with st.expander("Lihat Teks Hasil Preprocessing V3 (Norm + Proteksi Negasi + Stemming)"):
+                    t_v3 = hasil_lr["teks_bersih"] if hasil_lr["teks_bersih"] else "(kosong setelah stopword removal)"
+                    st.markdown(f'<div class="preproc-code">{t_v3}</div>', unsafe_allow_html=True)
+                    st.caption(
+                        "V3 menerapkan case folding, penghapusan URL/mention/hashtag/emoji/angka/tanda baca, "
+                        "normalisasi kata informal, stopword removal dengan proteksi kata negasi, dan stemming Sastrawi."
+                    )
 
-                fig_lr = buat_chart_probabilitas(hasil_lr["probs"], "Distribusi Probabilitas Kelas (LR V3)")
-                st.pyplot(fig_lr, use_container_width=True)
-                plt.close(fig_lr)
-
-                st.markdown("**Pratinjau Teks Hasil Preprocessing `V3_norm_negasi_stem`:**")
-                teks_v3_tampil = hasil_lr["teks_bersih"] if hasil_lr["teks_bersih"] else "(kosong setelah stopword removal)"
-                st.markdown(f'<div class="preproc-box">{teks_v3_tampil}</div>', unsafe_allow_html=True)
-                st.caption(
-                    "Tahapan V3: *case folding*, hapus URL/mention/hashtag/emoji/angka/tanda baca, "
-                    "normalisasi *slang* & huruf berulang, *stopword removal* dengan **proteksi kata negasi**, "
-                    "dan *stemming* Sastrawi."
-                )
-                st.markdown("</div>", unsafe_allow_html=True)
-
-            # --- Kolom Kanan: Transformer (IndoBERT E4b) ---
-            with col_kanan:
-                st.markdown('<div class="model-box">', unsafe_allow_html=True)
-                st.markdown("#### 🤖 Transformer — IndoBERT (Seed 42, E4b)")
-                st.caption("`indobenchmark/indobert-base-p1` | *Focal Loss* ($\\gamma=2,0$) | Preprocessing `P1`")
-
+            with out_kanan:
                 if hasil_ib is not None:
                     st.markdown(
-                        render_badge_sentimen(hasil_ib["label"], hasil_ib["confidence"]),
+                        render_kartu_prediksi(
+                            "IndoBERT Base P1 (E4b - Seed 42)",
+                            "Transformer Fine-Tuned dengan Focal Loss",
+                            hasil_ib,
+                        ),
+                        unsafe_allow_html=True,
+                    )
+                    with st.expander("Lihat Teks Hasil Preprocessing Minimal P1"):
+                        t_p1 = hasil_ib["teks_bersih"] if hasil_ib["teks_bersih"] else "(kosong)"
+                        st.markdown(f'<div class="preproc-code">{t_p1}</div>', unsafe_allow_html=True)
+                        st.caption(
+                            "P1 mempertahankan tanda baca, stopword, dan struktur klausa asli; hanya menghapus URL, "
+                            "mention, karakter zero-width, serta emoji di luar kosakata tokenizer."
+                        )
+                else:
+                    st.markdown(
+                        f"""
+                        <div class="pastel-card bg-pastel-red">
+                            <p class="card-kicker">Transformer IndoBERT</p>
+                            <p class="card-title">Model Belum Tersedia</p>
+                            <p class="card-sub">{ib_bundle.get("error", "")}</p>
+                        </div>
+                        """,
                         unsafe_allow_html=True,
                     )
 
-                    fig_ib = buat_chart_probabilitas(hasil_ib["probs"], "Distribusi Probabilitas Kelas (IndoBERT)")
-                    st.pyplot(fig_ib, use_container_width=True)
-                    plt.close(fig_ib)
-
-                    st.markdown("**Pratinjau Teks Hasil Preprocessing Minimal `P1`:**")
-                    teks_p1_tampil = hasil_ib["teks_bersih"] if hasil_ib["teks_bersih"] else "(kosong)"
-                    st.markdown(f'<div class="preproc-box">{teks_p1_tampil}</div>', unsafe_allow_html=True)
-                    st.caption(
-                        "Tahapan P1: hanya menghapus URL, `@mention`, karakter *zero-width*, serta emoji yang tidak ada "
-                        "di kosakata *tokenizer* (tanpa *stopword removal* & tanpa *stemming* agar struktur klausa utuh)."
-                    )
-                else:
-                    st.info(str(ib_bundle.get("error", "Model IndoBERT belum tersedia.")))
-                st.markdown("</div>", unsafe_allow_html=True)
-
-            if hasil_ib is not None:
-                if hasil_lr["label"] == hasil_ib["label"]:
-                    st.success(
-                        f"✅ **Kedua model sepakat** memprediksi sentimen **{hasil_ib['label']}** "
-                        f"(LR V3: `{hasil_lr['confidence']*100:.1f}%` | IndoBERT: `{hasil_ib['confidence']*100:.1f}%`)."
-                    )
-                else:
-                    st.warning(
-                        f"⚖️ **Perbedaan Prediksi:** Logistic Regression V3 memprediksi **{hasil_lr['label']}** "
-                        f"(`{hasil_lr['confidence']*100:.1f}%`), sedangkan IndoBERT memprediksi **{hasil_ib['label']}** "
-                        f"(`{hasil_ib['confidence']*100:.1f}%`). Perhatikan perbedaan teks hasil preprocessing `V3` vs `P1` di atas."
-                    )
-
-    st.divider()
-
-    # --- Fitur Prediksi Batch File CSV ---
-    st.subheader("📂 Prediksi Batch via Upload File CSV")
-    st.write(
-        "Unggah file `.csv` yang memiliki kolom **`teks`** untuk menjalankan prediksi massal menggunakan "
-        "**Logistic Regression (V3)** dan **IndoBERT (Seed 42)** sekaligus."
+    st.markdown('<hr class="thin-divider">', unsafe_allow_html=True)
+    st.markdown('<p class="section-title">Prediksi Batch melalui File CSV</p>', unsafe_allow_html=True)
+    st.markdown(
+        '<p class="page-subtitle" style="margin-bottom:0.85rem;">'
+        "Unggah file CSV yang memuat kolom <code>teks</code> untuk memproses klasifikasi sentimen secara massal "
+        "pada kedua model."
+        "</p>",
+        unsafe_allow_html=True,
     )
 
-    uploaded_csv = st.file_uploader("Pilih file CSV (wajib memuat kolom `teks`):", type=["csv"])
+    uploaded_csv = st.file_uploader("Pilih file CSV", type=["csv"])
     if uploaded_csv is not None:
         try:
             df_upload = pd.read_csv(uploaded_csv, encoding="utf-8-sig")
@@ -525,16 +832,14 @@ with tab1:
 
         col_map = {c.lower().strip(): c for c in df_upload.columns}
         if "teks" not in col_map:
-            st.error(
-                f"Kolom `teks` tidak ditemukan pada file CSV. Kolom yang tersedia: `{list(df_upload.columns)}`."
-            )
+            st.error(f"Kolom 'teks' tidak ditemukan. Kolom yang tersedia di file: {list(df_upload.columns)}")
         else:
             kol_teks = col_map["teks"]
-            st.info(f"File berhasil dimuat: **`{len(df_upload)}` baris**. Klik tombol di bawah untuk memproses.")
+            st.caption(f"File dimuat: {len(df_upload)} baris komentar.")
 
-            if st.button("⚡ Jalankan Prediksi Batch CSV", type="primary"):
+            if st.button("Jalankan Prediksi Batch", type="primary"):
                 teks_batch = df_upload[kol_teks].fillna("").astype(str).tolist()
-                with st.spinner("Menjalankan prediksi batch pada ML Klasik V3 dan IndoBERT..."):
+                with st.spinner("Memproses prediksi batch pada kedua model..."):
                     out_lr = prediksi_klasik(teks_batch, klasik_bundle)
                     df_hasil = df_upload.copy()
                     df_hasil["clean_V3"] = [r["teks_bersih"] for r in out_lr]
@@ -547,275 +852,499 @@ with tab1:
                         df_hasil["pred_IndoBERT"] = [r["label"] for r in out_ib]
                         df_hasil["conf_IndoBERT"] = [round(r["confidence"], 4) for r in out_ib]
 
-                st.success(f"Selesai memproses `{len(df_hasil)}` komentar!")
-                st.dataframe(df_hasil.head(50), use_container_width=True)
-
+                st.dataframe(df_hasil.head(50), width="stretch", hide_index=True)
                 csv_bytes = df_hasil.to_csv(index=False, encoding="utf-8-sig").encode("utf-8-sig")
                 st.download_button(
-                    label="📥 Download Hasil Prediksi Batch (.csv)",
+                    label="Unduh Hasil Prediksi CSV",
                     data=csv_bytes,
                     file_name="hasil_prediksi_batch_mbg.csv",
                     mime="text/csv",
                 )
 
+
 # ===========================================================================
-# TAB 2: PERBANDINGAN MODEL & EVALUASI
+# HALAMAN 2: EVALUASI MODEL
 # ===========================================================================
-with tab2:
-    st.subheader("📈 Perbandingan Performa Model pada 260 Data Uji Terstratifikasi")
-    st.write(
-        "Seluruh model dievaluasi pada **`260` data uji terstratifikasi** yang sama (`data/split_ids.csv`: "
-        "`Negatif = 75`, `Netral = 157`, `Positif = 28`) tanpa kebocoran data (*zero data leakage*)."
+elif halaman == "Evaluasi Model":
+    st.markdown(
+        """
+        <div class="page-header">
+            <h1 class="page-title">Evaluasi dan Perbandingan Model</h1>
+            <p class="page-subtitle">
+                Perbandingan metrik kinerja antara tiga algoritma Machine Learning Klasik (varian V3_norm_negasi_stem)
+                dan Transformer IndoBERT pada 260 data uji terstratifikasi.
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    m1, m2, m3, m4 = st.columns(4)
-    m1.metric(
-        label="🏆 IndoBERT (Seed 42) — Macro F1",
-        value="0,7237",
-        delta="+0,0275 vs LR V3",
-    )
-    m2.metric(
-        label="🎯 IndoBERT (Seed 42) — Accuracy",
-        value="77,69%",
-        delta="202 / 260 benar",
-    )
-    m3.metric(
-        label="📊 IndoBERT Rerata 3 Seed — Macro F1",
-        value="0,7382 ± 0,0128",
-        delta="Acc Rerata: 79,10%",
-    )
-    m4.metric(
-        label="🧠 Klasik Terbaik (SVM / LR V3) — Macro F1",
-        value="0,6975 / 0,6962",
-        delta="Acc: 76,54% / 75,77%",
-    )
+    m1, m2, m3, m4 = st.columns(4, gap="medium")
+    with m1:
+        st.markdown(
+            """
+            <div class="pastel-card bg-pastel-purple">
+                <p class="card-kicker">Naive Bayes (V3)</p>
+                <p class="card-metric-big">0,6780</p>
+                <p class="card-sub">Macro F1 &middot; Accuracy 75,77%<br>Prior Seragam (alpha=0,1)</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with m2:
+        st.markdown(
+            """
+            <div class="pastel-card bg-pastel-blue">
+                <p class="card-kicker">Logistic Regression (V3)</p>
+                <p class="card-metric-big">0,6962</p>
+                <p class="card-sub">Macro F1 &middot; Accuracy 75,77%<br>Terbaik CV Latih (0,6573)</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with m3:
+        st.markdown(
+            """
+            <div class="pastel-card bg-pastel-cream">
+                <p class="card-kicker">SVM LinearSVC (V3)</p>
+                <p class="card-metric-big">0,6975</p>
+                <p class="card-sub">Macro F1 &middot; Accuracy 76,54%<br>Balanced Weight (C=1)</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with m4:
+        st.markdown(
+            """
+            <div class="pastel-card bg-pastel-mint">
+                <p class="card-kicker">IndoBERT (Seed 42)</p>
+                <p class="card-metric-big">0,7237</p>
+                <p class="card-sub">Macro F1 &middot; Accuracy 77,69%<br>Rerata 3 Seed: 0,7382 &plusmn; 0,0128</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
-    st.markdown("#### 📋 Tabel Perbandingan Metrik Akhir (`data/tabel_perbandingan_akhir.csv`)")
+    st.markdown('<p class="section-title">Tabel Perbandingan Metrik pada Data Uji (n = 260)</p>', unsafe_allow_html=True)
     df_comp = load_csv_data("data/tabel_perbandingan_akhir.csv")
     if not df_comp.empty:
-        st.dataframe(
-            df_comp.style.format(
-                {
-                    "Accuracy": "{:.4f}",
-                    "Precision": "{:.4f}",
-                    "Recall": "{:.4f}",
-                    "F1-score": "{:.4f}",
-                    "F1 Negatif": "{:.4f}",
-                    "F1 Netral": "{:.4f}",
-                    "F1 Positif": "{:.4f}",
-                }
-            ).highlight_max(
-                subset=["Accuracy", "Precision", "Recall", "F1-score", "F1 Negatif", "F1 Netral", "F1 Positif"],
-                color="#dcfce7",
-            ),
-            use_container_width=True,
-            hide_index=True,
+        rows_html = ""
+        for _, r in df_comp.iterrows():
+            is_best = "IndoBERT" in str(r["Model"])
+            tr_cls = ' class="row-highlight"' if is_best else ""
+            rows_html += (
+                f"<tr{tr_cls}>"
+                f"<td>{r['Model']}</td>"
+                f"<td>{r['Accuracy']:.4f}</td>"
+                f"<td>{r['Precision']:.4f}</td>"
+                f"<td>{r['Recall']:.4f}</td>"
+                f"<td>{r['F1-score']:.4f}</td>"
+                f"<td>{r['F1 Negatif']:.4f}</td>"
+                f"<td>{r['F1 Netral']:.4f}</td>"
+                f"<td>{r['F1 Positif']:.4f}</td>"
+                f"</tr>"
+            )
+        st.markdown(
+            f"""
+            <table class="minimal-table">
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Accuracy</th>
+                        <th>Macro Precision</th>
+                        <th>Macro Recall</th>
+                        <th>Macro F1-score</th>
+                        <th>F1 Negatif</th>
+                        <th>F1 Netral</th>
+                        <th>F1 Positif</th>
+                    </tr>
+                </thead>
+                <tbody>{rows_html}</tbody>
+            </table>
+            """,
+            unsafe_allow_html=True,
         )
-    else:
-        st.warning("File `data/tabel_perbandingan_akhir.csv` tidak ditemukan.")
 
-    st.divider()
-    st.markdown("#### 📊 Visualisasi Perbandingan Metrik & Confusion Matrix")
+    st.markdown('<p class="section-title">Visualisasi Metrik dan Confusion Matrix</p>', unsafe_allow_html=True)
     img_comp = load_image_cached("notebook/fig/perbandingan_model_akhir.png")
     if img_comp is not None:
         st.image(
             img_comp,
-            caption="Perbandingan Metrik Utama (Macro) dan F1-Score per Kelas Sentimen pada Data Uji (n = 260)",
-            use_container_width=True,
+            caption="Perbandingan Metrik Utama dan F1-Score per Kelas Sentimen pada 260 Data Uji",
+            width="stretch",
         )
 
     img_cm = load_image_cached("notebook/fig/cm_klasik_vs_indobert.png")
     if img_cm is not None:
         st.image(
             img_cm,
-            caption="Perbandingan Confusion Matrix Data Uji (n = 260): Logistic Regression V3 (Balanced) vs IndoBERT Seed 42 (E4b)",
-            use_container_width=True,
+            caption="Perbandingan Confusion Matrix Data Uji (n = 260): Logistic Regression V3 vs IndoBERT Seed 42",
+            width="stretch",
         )
 
-    st.divider()
-    st.markdown("#### 🔬 Ringkasan Uji Signifikansi *Paired Bootstrap* (`5.000` Resampel, `seed=42`)")
-    b_col1, b_col2 = st.columns([3, 2])
-    with b_col1:
-        df_boot_summary = pd.DataFrame(
-            [
-                {
-                    "Perbandingan (A - B)": "IndoBERT (Seed 42) vs Logistic Regression (V3)",
-                    "F1 A": "0,7237",
-                    "F1 B": "0,6962",
-                    "Delta F1": "+0,0275",
-                    "CI 95% Persentil": "[-0,0390, +0,0927]",
-                    "p-value (2-sisi)": "0,4148",
-                    "Status (alpha=0,05)": "CI memuat 0 (Belum signifikan)",
-                },
-                {
-                    "Perbandingan (A - B)": "IndoBERT (Seed 42) vs SVM LinearSVC (V3)",
-                    "F1 A": "0,7237",
-                    "F1 B": "0,6975",
-                    "Delta F1": "+0,0263",
-                    "CI 95% Persentil": "[-0,0485, +0,1034]",
-                    "p-value (2-sisi)": "0,4840",
-                    "Status (alpha=0,05)": "CI memuat 0 (Belum signifikan)",
-                },
-                {
-                    "Perbandingan (A - B)": "IndoBERT (Rerata 3 Seed) vs Logistic Regression (V3)",
-                    "F1 A": "0,7382",
-                    "F1 B": "0,6962",
-                    "Delta F1": "+0,0419",
-                    "CI 95% Persentil": "[-0,0161, +0,0998]",
-                    "p-value (2-sisi)": "0,1540",
-                    "Status (alpha=0,05)": "CI memuat 0 (Belum signifikan)",
-                },
-            ]
-        )
-        st.dataframe(df_boot_summary, use_container_width=True, hide_index=True)
+    st.markdown('<hr class="thin-divider">', unsafe_allow_html=True)
+    st.markdown(
+        '<p class="section-title">Uji Signifikansi Paired Bootstrap (5.000 Resampel Berpasangan, Seed = 42)</p>',
+        unsafe_allow_html=True,
+    )
 
-    with b_col2:
-        st.info(
-            "**Komparasi Kesalahan Prediksi (`n = 260`):**\n"
-            "- Salah di **Logistic Regression V3**: `63` komentar (`24,23%`)\n"
-            "- Salah di **IndoBERT Seed 42**: `58` komentar (`22,31%`)\n"
-            "- Salah di **kedua model**: `34` komentar\n"
-            "- **Diperbaiki IndoBERT** (LR salah $\\to$ IB benar): `29` komentar\n"
-            "- **Benar di LR V3 saja** (IB salah $\\to$ LR benar): `24` komentar"
+    b_left, b_right = st.columns([3, 2], gap="large")
+    with b_left:
+        st.markdown(
+            """
+            <table class="minimal-table">
+                <thead>
+                    <tr>
+                        <th>Perbandingan (A - B)</th>
+                        <th>F1 A</th>
+                        <th>F1 B</th>
+                        <th>Delta F1</th>
+                        <th>CI 95% Persentil</th>
+                        <th>p-value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>IndoBERT (Seed 42) - Logistic Regression (V3)</td>
+                        <td>0,7237</td>
+                        <td>0,6962</td>
+                        <td>+0,0275</td>
+                        <td>[-0,0390, +0,0927]</td>
+                        <td>0,4148</td>
+                    </tr>
+                    <tr>
+                        <td>IndoBERT (Seed 42) - SVM LinearSVC (V3)</td>
+                        <td>0,7237</td>
+                        <td>0,6975</td>
+                        <td>+0,0263</td>
+                        <td>[-0,0485, +0,1034]</td>
+                        <td>0,4840</td>
+                    </tr>
+                    <tr>
+                        <td>IndoBERT (Rerata 3 Seed) - Logistic Regression (V3)</td>
+                        <td>0,7382</td>
+                        <td>0,6962</td>
+                        <td>+0,0419</td>
+                        <td>[-0,0161, +0,0998]</td>
+                        <td>0,1540</td>
+                    </tr>
+                </tbody>
+            </table>
+            """,
+            unsafe_allow_html=True,
         )
 
-    st.markdown("#### 💡 Jawaban 4 Pertanyaan Evaluasi Akhir UAS")
-    with st.expander("1. Model manakah yang memberikan performa terbaik?", expanded=True):
+    with b_right:
         st.markdown(
-            "**IndoBERT (`indobenchmark/indobert-base-p1`, konfigurasi `E4b`: preprocessing minimal `P1`, "
-            "`max_length=128`, *Focal Loss* $\\gamma=2,0$)** memberikan performa terbaik. Pada **Seed 42**, IndoBERT "
-            "mencapai **Accuracy `0,7769`** (`202/260` benar) dan **Macro F1 `0,7237`** (`F1 Negatif = 0,7190`, "
-            "`F1 Netral = 0,8393`, `F1 Positif = 0,6129`). Pada **rerata 3 seed (`42, 100, 2026`)**, IndoBERT meraih "
-            "**Accuracy `0,7910` ± `0,0135`** dan **Macro F1 `0,7382` ± `0,0128`**. Di kelompok klasik (`V3_norm_negasi_stem`), "
-            "**SVM (`LinearSVC`, `balanced`)** meraih Test Macro F1 `0,6975` (Acc `0,7654`) dan **Logistic Regression (`balanced`)** "
-            "meraih CV tertinggi `0,6573` serta Test Macro F1 `0,6962` (Acc `0,7577`)."
+            """
+            <div class="pastel-card bg-pastel-blue">
+                <p class="card-kicker">Rincian Irisan Kesalahan (n = 260)</p>
+                <p class="card-title">Logistic Regression V3 vs IndoBERT</p>
+                <p class="card-sub">
+                    &middot; Salah di Logistic Regression V3: <strong>63 komentar (24,23%)</strong><br>
+                    &middot; Salah di IndoBERT Seed 42: <strong>58 komentar (22,31%)</strong><br>
+                    &middot; Salah di kedua model: <strong>34 komentar</strong><br>
+                    &middot; Diperbaiki oleh IndoBERT: <strong>29 komentar</strong><br>
+                    &middot; Benar di LR V3 saat IndoBERT salah: <strong>24 komentar</strong>
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
-    with st.expander("2. Apakah Transformer selalu lebih baik daripada machine learning klasik?", expanded=True):
+
+    st.markdown('<p class="section-title">Temuan Analisis Evaluasi UAS</p>', unsafe_allow_html=True)
+    a1, a2 = st.columns(2, gap="medium")
+    with a1:
         st.markdown(
-            "**Tidak selalu secara mutlak.** Meskipun IndoBERT unggul `+0,0275` Macro F1 atas LR V3, uji *paired bootstrap* "
-            "(`5.000` resampel) menghasilkan **CI 95% `[-0,0390, +0,0927]`** ($p = 0,4148$) yang masih memuat angka `0`, "
-            "terutama karena *class imbalance* ekstrem **`5,68 : 1`** (hanya `28` sampel uji kelas `Positif`). Selain itu, "
-            "terdapat **`24` komentar uji di mana LR V3 memprediksi benar ketika IndoBERT salah** (mis. saat kata kunci "
-            "permukaan tegas atau saat IndoBERT kehilangan sinyal emoji pada `P1`), serta ML klasik jauh lebih ringan "
-            "dijalankan di CPU."
+            """
+            <div class="pastel-card bg-pastel-mint">
+                <p class="card-kicker">1. Performa Terbaik</p>
+                <p class="card-title">IndoBERT E4b (Focal Loss, P1)</p>
+                <p class="card-sub">
+                    IndoBERT meraih skor tertinggi pada seluruh metrik utama (Seed 42: Accuracy 0,7769, Macro F1 0,7237;
+                    rerata 3 seed: Accuracy 0,7910, Macro F1 0,7382 &plusmn; 0,0128). Peningkatan terbesar terjadi pada
+                    kelas minoritas Positif (F1 naik dari 0,5667 pada LR V3 menjadi 0,6129).
+                </p>
+            </div>
+            <div class="pastel-card bg-pastel-cream">
+                <p class="card-kicker">3. Kalimat yang Sering Salah Diprediksi</p>
+                <p class="card-title">Sarkasme, Mixed Sentiment, dan Kritik Implisit</p>
+                <p class="card-sub">
+                    Kesalahan paling banyak terjadi pada sindiran yang memakai kata pujian, komentar dengan dua klausa
+                    berlawanan (memuji niat tetapi mengkritik implementasi), keluhan berbentuk narasi/humor tanpa kata
+                    negatif eksplisit, serta dukungan yang bergantung pada deretan emoji.
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
-    with st.expander("3. Jenis kalimat seperti apa yang paling sering salah diprediksi?", expanded=False):
+    with a2:
         st.markdown(
-            "1. **Sarkasme & sindiran implisit dengan kata pujian** (*\"Kalo iklan pasti sangat bagus\"* — ID 232).\n"
-            "2. **Kalimat *mixed sentiment*** yang memuji niat tetapi menolak pelaksanaan, atau mendukung dengan syarat anti-korupsi (ID 742, ID 126).\n"
-            "3. **Kritik tersirat berbentuk cerita/humor atau pernyataan deklaratif** tanpa kata emosional eksplisit (ID 261, ID 95, ID 254).\n"
-            "4. **Pembelaan program yang memakai kosakata konflik politik** (*\"politisasi, sabotase, pidanakan\"* — ID 528).\n"
-            "5. **Komentar singkat yang maknanya bergantung pada deretan emoji atau memuat typo** (ID 1009, ID 193).\n"
-            "6. **Komentar informatif lintas negara atau tuntutan di luar topik MBG (*off-topic*)** yang memuat kata sensitif seperti *`miskin`* atau *`turunkan harga BBM`* (ID 29, ID 54)."
+            """
+            <div class="pastel-card bg-pastel-purple">
+                <p class="card-kicker">2. Apakah Transformer Selalu Lebih Baik?</p>
+                <p class="card-title">Tidak Secara Mutlak pada Setiap Kondisi</p>
+                <p class="card-sub">
+                    Selang kepercayaan 95% paired bootstrap [-0,0390, +0,0927] masih memuat nol akibat ukuran kelas
+                    minoritas Positif yang kecil (28 sampel uji, rasio imbalance 5,68:1). Selain itu, terdapat 24 sampel
+                    uji di mana LR V3 benar saat IndoBERT salah, dengan biaya komputasi klasik yang jauh lebih rendah.
+                </p>
+            </div>
+            <div class="pastel-card bg-pastel-red">
+                <p class="card-kicker">4. Faktor Penyebab Kesalahan</p>
+                <p class="card-title">Bias Leksikal, Penghapusan Emoji P1, dan Typo</p>
+                <p class="card-sub">
+                    Kata bermuatan konflik/masalah (dikorupsi, sabotase, miskin) memicu prediksi Negatif meskipun
+                    konteks kalimat mendukung atau netral. Penghapusan emoji di luar vocab pada P1 serta ejaan tidak
+                    baku yang memecah subword juga mengurangi akurasi.
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
-    with st.expander("4. Faktor apa yang menyebabkan kesalahan prediksi?", expanded=False):
-        st.markdown(
-            "- **Bias kata kunci negatif/masalah (*keyword bias*)** seperti *`dikorupsi, sabotase, miskin`* yang langsung menarik prediksi ke `Negatif`.\n"
-            "- **Hilangnya sinyal emoji pada preprocessing `P1`** karena karakter emoji tidak ada di kosakata *tokenizer* `indobert-base-p1`.\n"
-            "- **Keterbatasan pemahaman pragmatik & pengetahuan dunia** untuk menangkap kontras ekspektasi vs realitas.\n"
-            "- **Ejaan tidak baku (*typo/slang*)** yang memecah *subword* WordPiece (*`Enaknyah, biyaya, hagihan`*). \n"
-            "- **Ketidakseimbangan kelas (`5,68 : 1`)** di mana dominasi kelas `Netral` (`60,31%`) menarik kalimat pendek/deklaratif ke `Netral`."
-        )
+
 
 # ===========================================================================
-# TAB 3: EKSPLORASI DATA (EDA)
+# HALAMAN 3: EKSPLORASI DATA
 # ===========================================================================
-with tab3:
-    st.subheader("📊 Eksplorasi Data Komentar YouTube Program MBG (`n = 1.300`)")
-    df_label = load_csv_data("data/data_label.csv")
+elif halaman == "Eksplorasi Data":
+    st.markdown(
+        """
+        <div class="page-header">
+            <h1 class="page-title">Eksplorasi Data (EDA)</h1>
+            <p class="page-subtitle">
+                Karakteristik distribusi sentimen, panjang token subword, frekuensi kosakata, dan pola temporal
+                pada 1.300 komentar YouTube terkait Program Makan Bergizi Gratis.
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
-    e1, e2, e3, e4 = st.columns(4)
-    e1.metric("Total Komentar Bersih", "1.300", "0 duplikat & 0 null")
-    e2.metric("Kelas Mayoritas (Netral)", "784 (60,31%)", "Negatif: 378 (29,08%)")
-    e3.metric("Kelas Minoritas (Positif)", "138 (10,62%)", "Rasio Imbalance 5,68 : 1")
-    e4.metric("Rentang Waktu Komentar", "Mar 2024 – Nov 2026", "33 Bulan Kalender")
+    e1, e2, e3, e4 = st.columns(4, gap="medium")
+    with e1:
+        st.markdown(
+            """
+            <div class="pastel-card bg-pastel-blue">
+                <p class="card-kicker">Ukuran Korpus</p>
+                <p class="card-metric-big">1.300</p>
+                <p class="card-sub">Komentar YouTube bersih<br>0 nilai kosong &middot; 0 duplikat</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with e2:
+        st.markdown(
+            """
+            <div class="pastel-card bg-pastel-purple">
+                <p class="card-kicker">Distribusi 3 Kelas</p>
+                <p class="card-metric-big">60% / 29% / 11%</p>
+                <p class="card-sub">Netral 784 &middot; Negatif 378 &middot; Positif 138</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with e3:
+        st.markdown(
+            """
+            <div class="pastel-card bg-pastel-cream">
+                <p class="card-kicker">Rasio Imbalance</p>
+                <p class="card-metric-big">5,68 : 1</p>
+                <p class="card-sub">Netral terhadap Positif<br>Menuntut evaluasi Macro F1</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with e4:
+        st.markdown(
+            """
+            <div class="pastel-card bg-pastel-mint">
+                <p class="card-kicker">Rentang Waktu</p>
+                <p class="card-metric-big">2024 – 2026</p>
+                <p class="card-sub">Maret 2024 s.d. November 2026<br>33 bulan kalender kontinu</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
-    st.divider()
-    st.markdown("#### 🖼️ Visualisasi Exploratory Data Analysis (EDA)")
-
-    r1_c1, r1_c2 = st.columns(2)
-    with r1_c1:
+    st.markdown('<p class="section-title">Visualisasi Distribusi dan Frekuensi Kata</p>', unsafe_allow_html=True)
+    g1, g2 = st.columns(2, gap="medium")
+    with g1:
         img_lbl = load_image_cached("notebook/fig/eda_label.png")
-        if img_lbl:
-            st.image(img_lbl, caption="Distribusi Label Sentimen (n = 1.300)", use_container_width=True)
-    with r1_c2:
+        if img_lbl is not None:
+            st.image(img_lbl, caption="Distribusi Label Sentimen (n = 1.300)", width="stretch")
+    with g2:
         img_top = load_image_cached("notebook/fig/eda_top20.png")
-        if img_top:
-            st.image(img_top, caption="Top 20 Kata Paling Sering Muncul", use_container_width=True)
+        if img_top is not None:
+            st.image(img_top, caption="20 Kata Paling Sering Muncul", width="stretch")
 
     img_len = load_image_cached("notebook/fig/eda_panjang.png")
-    if img_len:
+    if img_len is not None:
         st.image(
             img_len,
-            caption="Distribusi Panjang Kata vs Panjang Token Subword IndoBERT (Median 14 Token, Coverage 128 = 99,31%)",
-            use_container_width=True,
+            caption="Distribusi Panjang Kata vs Token Subword IndoBERT (Median 14 Token, Coverage max_length=128 sebesar 99,31%)",
+            width="stretch",
         )
 
-    r2_c1, r2_c2 = st.columns(2)
-    with r2_c1:
+    g3, g4 = st.columns(2, gap="medium")
+    with g3:
         img_wc = load_image_cached("notebook/fig/eda_wc_all.png")
-        if img_wc:
-            st.image(img_wc, caption="Word Cloud Keseluruhan Korpus Komentar MBG", use_container_width=True)
-    with r2_c2:
+        if img_wc is not None:
+            st.image(img_wc, caption="Word Cloud Keseluruhan Korpus Komentar MBG", width="stretch")
+    with g4:
         img_wkt = load_image_cached("notebook/fig/eda_waktu.png")
-        if img_wkt:
-            st.image(img_wkt, caption="Distribusi Temporal Komentar per Bulan (Maret 2024 – November 2026)", use_container_width=True)
+        if img_wkt is not None:
+            st.image(img_wkt, caption="Distribusi Temporal Bulanan (Maret 2024 – November 2026)", width="stretch")
 
-    st.divider()
-    st.markdown("#### 🔎 Penjelajah Sampel Dataset (`data/data_label.csv`)")
+    st.markdown('<hr class="thin-divider">', unsafe_allow_html=True)
+    st.markdown('<p class="section-title">Penjelajah Sampel Dataset (data/data_label.csv)</p>', unsafe_allow_html=True)
+
+    df_label = load_csv_data("data/data_label.csv")
     if not df_label.empty:
-        f_col1, f_col2 = st.columns([2, 3])
-        with f_col1:
-            pilihan_label = st.multiselect(
-                "Filter berdasarkan Label Sentimen:",
-                options=["Positif", "Netral", "Negatif"],
-                default=["Positif", "Netral", "Negatif"],
+        f1, f2 = st.columns([1, 2], gap="medium")
+        with f1:
+            filter_lbl = st.selectbox(
+                "Filter Kelas Sentimen",
+                options=["Semua Kelas", "Positif", "Netral", "Negatif"],
             )
-        with f_col2:
-            kata_cari = st.text_input("Cari kata kunci di dalam komentar:", placeholder="Misal: susu, keracunan, burger, korupsi...")
+        with f2:
+            kata_cari = st.text_input(
+                "Cari Kata Kunci",
+                placeholder="Ketik kata kunci (contoh: gizi, susu, keracunan, korupsi)...",
+            )
 
-        df_view = df_label[df_label["label"].isin(pilihan_label)].copy()
+        df_view = df_label.copy()
+        if filter_lbl != "Semua Kelas":
+            df_view = df_view[df_view["label"] == filter_lbl]
         if kata_cari.strip():
             df_view = df_view[df_view["teks"].str.contains(kata_cari.strip(), case=False, na=False)]
 
-        st.caption(f"Menampilkan **`{len(df_view)}`** dari `{len(df_label)}` komentar:")
-        st.dataframe(df_view[["id", "tanggal", "label", "teks"]], use_container_width=True, hide_index=True, height=360)
+        st.caption(f"Menampilkan {len(df_view)} dari {len(df_label)} komentar.")
+        st.dataframe(
+            df_view[["id", "tanggal", "label", "teks"]],
+            width="stretch",
+            hide_index=True,
+            height=380,
+        )
+
 
 # ===========================================================================
-# TAB 4: ERROR ANALYSIS
+# HALAMAN 4: ERROR ANALYSIS
 # ===========================================================================
-with tab4:
-    st.subheader("🧪 Error Analysis Kualitatif: 12 Sampel Salah Prediksi IndoBERT")
-    st.write(
-        "Tabel berikut menyajikan **12 kasus salah prediksi IndoBERT (Seed 42)** pada data uji yang mewakili "
-        "**seluruh 6 kombinasi kesalahan antar-kelas** (`Negatif -> Positif`, `Negatif -> Netral`, "
-        "`Positif -> Negatif`, `Positif -> Netral`, `Netral -> Negatif`, dan `Netral -> Positif`)."
+elif halaman == "Error Analysis":
+    st.markdown(
+        """
+        <div class="page-header">
+            <h1 class="page-title">Error Analysis Kualitatif</h1>
+            <p class="page-subtitle">
+                Analisis mendalam terhadap 12 sampel salah prediksi IndoBERT (Seed 42) yang mewakili seluruh
+                6 kombinasi kesalahan antar-kelas pada data uji.
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    k1, k2, k3, k4 = st.columns(4)
-    k1.info("**1. Sarkasme Implisit**\n\nMemakai kata pujian (*\"pasti sangat bagus\"*) untuk menyindir realitas pelaksanaan (**ID 232**).")
-    k2.info("**2. Mixed Sentiment**\n\nMemuji niat baik tetapi mengkritik tata kelola, atau mendukung dengan syarat anti-korupsi (**ID 742, 126**).")
-    k3.info("**3. Hilangnya Emoji di P1**\n\nAfeksi positif yang bertumpu pada deretan emoji hati/wajah hilang saat emoji dihapus (**ID 1009, 193, 254**).")
-    k4.info("**4. Bias Kata Kunci & Off-Topic**\n\nKata *`sabotase, miskin, turunkan harga`* memicu prediksi `Negatif` pada teks pembelaan/netral (**ID 528, 29, 54**).")
+    p1, p2, p3, p4 = st.columns(4, gap="medium")
+    with p1:
+        st.markdown(
+            """
+            <div class="pastel-card bg-pastel-red">
+                <p class="card-kicker">Pola 1</p>
+                <p class="card-title">Sarkasme Implisit</p>
+                <p class="card-sub">
+                    Penggunaan kata pujian permukaan ("iklan pasti sangat bagus") untuk menyindir realitas implementasi
+                    di lapangan (ID 232).
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with p2:
+        st.markdown(
+            """
+            <div class="pastel-card bg-pastel-purple">
+                <p class="card-kicker">Pola 2</p>
+                <p class="card-title">Mixed Sentiment</p>
+                <p class="card-sub">
+                    Komentar memuat pujian terhadap niat kebijakan sekaligus penolakan terhadap pengelolaan atau syarat
+                    anti-korupsi (ID 742, ID 126).
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with p3:
+        st.markdown(
+            """
+            <div class="pastel-card bg-pastel-cream">
+                <p class="card-kicker">Pola 3</p>
+                <p class="card-title">Hilangnya Emoji di P1</p>
+                <p class="card-sub">
+                    Kalimat deklaratif yang ekspresi afeksinya dibawa oleh deretan emoji kehilangan sinyal sentimen saat
+                    emoji dihapus (ID 1009, ID 193, ID 254).
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with p4:
+        st.markdown(
+            """
+            <div class="pastel-card bg-pastel-blue">
+                <p class="card-kicker">Pola 4</p>
+                <p class="card-title">Bias Kata Kunci</p>
+                <p class="card-sub">
+                    Kemunculan leksikon negatif/konflik (sabotase, miskin, turunkan harga) menggeser prediksi ke Negatif
+                    pada komentar pembelaan atau netral (ID 528, ID 29, ID 54).
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
+    st.markdown('<p class="section-title">Daftar 12 Kasus Salah Prediksi Representatif</p>', unsafe_allow_html=True)
     df_err = load_csv_data("data/error_analysis_final.csv")
     if not df_err.empty:
-        df_err["Pasangan Kesalahan"] = df_err["Label Sebenarnya"] + " ➔ " + df_err["Prediksi"]
-        semua_pasangan = sorted(df_err["Pasangan Kesalahan"].unique().tolist())
+        df_err["Pasangan Kesalahan"] = df_err["Label Sebenarnya"] + " -> " + df_err["Prediksi"]
+        opsi_pasangan = ["Semua Pasangan Kesalahan"] + sorted(df_err["Pasangan Kesalahan"].unique().tolist())
 
-        pilihan_pasangan = st.multiselect(
-            "Filter berdasarkan Pasangan Kesalahan (Aktual ➔ Prediksi):",
-            options=semua_pasangan,
-            default=semua_pasangan,
+        col_f, _ = st.columns([1, 2])
+        with col_f:
+            filter_err = st.selectbox("Filter Pasangan Kesalahan (Aktual -> Prediksi)", options=opsi_pasangan)
+
+        df_err_tampil = (
+            df_err if filter_err == "Semua Pasangan Kesalahan" else df_err[df_err["Pasangan Kesalahan"] == filter_err]
         )
-        df_err_tampil = df_err[df_err["Pasangan Kesalahan"].isin(pilihan_pasangan)]
-        st.caption(f"Menampilkan **`{len(df_err_tampil)}`** dari `{len(df_err)}` kasus representatif:")
-        st.dataframe(
-            df_err_tampil[["ID", "Pasangan Kesalahan", "Label Sebenarnya", "Prediksi", "Teks", "Analisis"]],
-            use_container_width=True,
-            hide_index=True,
-            height=460,
+        st.caption(f"Menampilkan {len(df_err_tampil)} dari {len(df_err)} sampel analisis kesalahan.")
+
+        rows_err_html = ""
+        for _, r in df_err_tampil.iterrows():
+            rows_err_html += (
+                f"<tr>"
+                f"<td><strong>{int(r['ID'])}</strong></td>"
+                f"<td>{r['Label Sebenarnya']}</td>"
+                f"<td>{r['Prediksi']}</td>"
+                f"<td>{r['Teks']}</td>"
+                f"<td>{r['Analisis']}</td>"
+                f"</tr>"
+            )
+        st.markdown(
+            f"""
+            <table class="minimal-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Aktual</th>
+                        <th>Prediksi</th>
+                        <th>Teks Komentar</th>
+                        <th>Analisis Penyebab Kesalahan</th>
+                    </tr>
+                </thead>
+                <tbody>{rows_err_html}</tbody>
+            </table>
+            """,
+            unsafe_allow_html=True,
         )
     else:
-        st.warning("File `data/error_analysis_final.csv` tidak ditemukan.")
-
+        st.warning("File data/error_analysis_final.csv tidak ditemukan.")

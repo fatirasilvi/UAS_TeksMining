@@ -1,9 +1,9 @@
 [theme]
 base = "light"
-primaryColor = "#2a9d8f"
-backgroundColor = "#f8fafc"
-secondaryBackgroundColor = "#ffffff"
-textColor = "#1e293b"
+primaryColor = "#18181B"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#161618"
+textColor = "#111827"
 font = "sans serif"
 
 [server]
@@ -12,4 +12,3 @@ enableXsrfProtection = true
 
 [browser]
 gatherUsageStats = false
-
