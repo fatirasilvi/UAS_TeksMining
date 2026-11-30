@@ -65,10 +65,10 @@ LABEL_STYLES = {
 }
 
 CONTOH_KOMENTAR = {
-    "Positif": "Menu nya MBG enak banget, saking enak nya saya kalo boleh minta nambah dong, emang top deh program nya pak prabowo. Maju terossss",
-    "Negatif": "Secara nalar aja bansos aja di korupsi sama pejabat apalagi makan gratis ini, di sekolah banyak yang takut keracunan",
-    "Netral": "Kalau di sekolah anak ku area Balikpapan belum dapat MBG, kira-kira kapan ya jadwal pembagiannya?",
-    "Sarkasme": "Kalo iklan pasti sangat bagus, tulisan menu ayam semur pas dibuka ternyata cuma telur ayam kwkwkw",
+    "Positif": "wahh enak bgt mbg nya lezat dan juga yummy lagi😊😊😊😊",
+    "Negatif": "Secara nalar aja bansos aja di korupsi sama pejabat apalagi makan gratis ini😅",
+    "Netral": "Rikques nasi udug telur ayam sama apel semoga di baca ☺️👍",
+    "Sarkasme": "Nyata di lapangan isi belatung 😂",
 }
 
 st.markdown(
