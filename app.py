@@ -2,6 +2,7 @@
 Perbandingan Performa Machine Learning Klasik dan Transformer untuk Klasifikasi
 Sentimen Masyarakat terhadap Program Makan Bergizi Gratis (MBG).
 """
+import importlib.util
 import os
 import sys
 from pathlib import Path
@@ -13,7 +14,6 @@ import streamlit as st
 import torch
 import torch.nn.functional as F
 from PIL import Image
-from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 # ---------------------------------------------------------------------------
 # Path & Impor Modul Preprocessing (TANPA mengubah file di data/ maupun model/)
@@ -24,13 +24,24 @@ MODEL_DIR = ROOT_DIR / "model"
 INDOBERT_DIR = MODEL_DIR / "indobert"
 FIG_DIR = ROOT_DIR / "notebook" / "fig"
 
-if str(MODEL_DIR) not in sys.path:
-    sys.path.insert(0, str(MODEL_DIR))
-if str(INDOBERT_DIR) not in sys.path:
-    sys.path.insert(0, str(INDOBERT_DIR))
 
-from model.preprocess_klasik import VARIAN, bersihkan, muat_cache  # noqa: E402
-from model.indobert.preprocess_indobert import bersihkan_p1  # noqa: E402
+def _load_module_from_path(module_name: str, file_path: Path):
+    spec = importlib.util.spec_from_file_location(module_name, str(file_path))
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Tidak dapat memuat modul {module_name} dari {file_path}")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[module_name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+_prep_klasik_mod = _load_module_from_path("_uas_preprocess_klasik", MODEL_DIR / "preprocess_klasik.py")
+VARIAN = _prep_klasik_mod.VARIAN
+bersihkan = _prep_klasik_mod.bersihkan
+muat_cache = _prep_klasik_mod.muat_cache
+
+_prep_ib_mod = _load_module_from_path("_uas_preprocess_indobert", INDOBERT_DIR / "preprocess_indobert.py")
+bersihkan_p1 = _prep_ib_mod.bersihkan_p1
 
 # ---------------------------------------------------------------------------
 # Konfigurasi Halaman & Sistem Desain Editorial-Modern (100% Flat)
@@ -596,6 +607,8 @@ def load_indobert_model():
         }
 
     try:
+        from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         tokenizer = AutoTokenizer.from_pretrained(sumber)
         model = AutoModelForSequenceClassification.from_pretrained(sumber)
