@@ -472,13 +472,39 @@ st.markdown(
         color: #E93A7D !important;
     }
 
-    /* Input Area & Form Kontrol */
+    /* Input Area, Selectbox Dropdown, Expander, & Form Kontrol */
+    :root {
+        --primary-color: #E93A7D !important;
+        --background-color: #F5F6FA !important;
+        --secondary-background-color: #FFFFFF !important;
+        --text-color: #1E293B !important;
+    }
     .stTextArea textarea, .stTextInput input, [data-baseweb="select"] > div {
         background-color: #FFFFFF !important;
         border: 1px solid #E2E8F0 !important;
         border-radius: 8px !important;
         color: #1E293B !important;
         font-size: 0.9rem !important;
+    }
+    [data-baseweb="select"] * {
+        color: #1E293B !important;
+    }
+    [data-baseweb="popover"], [data-baseweb="menu"], ul[role="listbox"], li[role="option"] {
+        background-color: #FFFFFF !important;
+        color: #1E293B !important;
+    }
+    li[role="option"]:hover, li[role="option"][aria-selected="true"] {
+        background-color: #FDF2F8 !important;
+        color: #E93A7D !important;
+    }
+    [data-testid="stExpander"] details {
+        background-color: #FFFFFF !important;
+        border: 1px solid #EAECEF !important;
+        border-radius: 10px !important;
+    }
+    [data-testid="stExpander"] summary, [data-testid="stExpander"] summary * {
+        background-color: #FFFFFF !important;
+        color: #1E293B !important;
     }
     .stTextArea textarea:focus, .stTextInput input:focus {
         border-color: #E93A7D !important;
@@ -1020,7 +1046,39 @@ if halaman == "Prediksi Sentimen":
                         df_hasil["pred_IndoBERT"] = [r["label"] for r in out_ib]
                         df_hasil["conf_IndoBERT"] = [round(r["confidence"], 4) for r in out_ib]
 
-                st.dataframe(df_hasil.head(50), width="stretch", hide_index=True)
+                rows_batch_html = ""
+                for _, rb in df_hasil.head(50).iterrows():
+                    pill_lr = render_pill_badge(str(rb["pred_LR_V3"]))
+                    pill_ib = render_pill_badge(str(rb["pred_IndoBERT"])) if "pred_IndoBERT" in df_hasil.columns else "-"
+                    conf_ib_txt = f"{rb['conf_IndoBERT']:.4f}" if "conf_IndoBERT" in df_hasil.columns else "-"
+                    rows_batch_html += (
+                        f"<tr>"
+                        f"<td>{rb[kol_teks]}</td>"
+                        f"<td>{pill_lr}</td>"
+                        f"<td>{rb['conf_LR_V3']:.4f}</td>"
+                        f"<td>{pill_ib}</td>"
+                        f"<td>{conf_ib_txt}</td>"
+                        f"</tr>"
+                    )
+                st.markdown(
+                    f"""
+                    <div class="admin-table-card" style="max-height:420px; overflow-y:auto;">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Teks Komentar (Maks 50 Baris Pertama)</th>
+                                    <th>Prediksi LR V3</th>
+                                    <th>Conf LR V3</th>
+                                    <th>Prediksi IndoBERT</th>
+                                    <th>Conf IndoBERT</th>
+                                </tr>
+                            </thead>
+                            <tbody>{rows_batch_html}</tbody>
+                        </table>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
                 csv_bytes = df_hasil.to_csv(index=False, encoding="utf-8-sig").encode("utf-8-sig")
                 st.download_button(
                     label="Unduh Hasil Prediksi CSV",
@@ -1396,12 +1454,38 @@ elif halaman == "Eksplorasi Data":
         if kata_cari.strip():
             df_view = df_view[df_view["teks"].str.contains(kata_cari.strip(), case=False, na=False)]
 
-        st.caption(f"Menampilkan {len(df_view)} dari {len(df_label)} komentar (teks asli beserta emoji).")
-        st.dataframe(
-            df_view[["id", "tanggal", "label", "teks"]],
-            width="stretch",
-            hide_index=True,
-            height=380,
+        st.caption(
+            f"Menampilkan {min(len(df_view), 100)} dari {len(df_view)} komentar hasil filter "
+            f"(total dataset: {len(df_label)} komentar, beserta emoji asli)."
+        )
+        rows_eda_html = ""
+        for _, rl in df_view.head(100).iterrows():
+            pill_lbl = render_pill_badge(str(rl["label"]))
+            rows_eda_html += (
+                f"<tr>"
+                f"<td><strong>#{int(rl['id'])}</strong></td>"
+                f"<td style='white-space:nowrap;'>{rl['tanggal']}</td>"
+                f"<td>{pill_lbl}</td>"
+                f"<td>{rl['teks']}</td>"
+                f"</tr>"
+            )
+        st.markdown(
+            f"""
+            <div class="admin-table-card" style="max-height:440px; overflow-y:auto;">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Tanggal</th>
+                            <th>Label Sentimen</th>
+                            <th>Teks Komentar YouTube</th>
+                        </tr>
+                    </thead>
+                    <tbody>{rows_eda_html}</tbody>
+                </table>
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
 
 
